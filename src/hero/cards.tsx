@@ -1,7 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { siReact, siThreedotjs, siTypescript, siVite } from 'simple-icons'
 import { profile } from '../content'
-import { BrandIcon } from '../icons'
 
 type Token = { text: string; kind?: 'kw' | 'fn' | 'attr' | 'str' | 'punct' }
 
@@ -67,31 +65,6 @@ export function ProfileCard({ reduceMotion, active }: { reduceMotion: boolean; a
           <span className="caret" />
         </code>
       </pre>
-    </div>
-  )
-}
-
-const tools = [
-  { name: 'React', icon: siReact },
-  { name: 'TypeScript', label: 'TS', icon: siTypescript },
-  { name: 'Vite', icon: siVite },
-  { name: 'Three.js', icon: siThreedotjs },
-] as const
-
-export function BuildCard() {
-  return (
-    <div className="build-card">
-      <span className="build-title">Built with</span>
-      <ul className="build-tools" aria-label="Portfolio technologies">
-        {tools.map((tool) => (
-          <li key={tool.name} className="build-tool">
-            <span className="build-icon"><BrandIcon icon={tool.icon} /></span>
-            <span className="build-label">
-              {'label' in tool ? <><span aria-hidden="true">{tool.label}</span><span className="sr-only">{tool.name}</span></> : tool.name}
-            </span>
-          </li>
-        ))}
-      </ul>
     </div>
   )
 }

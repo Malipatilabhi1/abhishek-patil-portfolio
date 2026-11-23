@@ -1,5 +1,5 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useState, type ReactNode, type RefObject } from 'react'
-import { BuildCard, ProfileCard } from '../hero/cards'
+import { ProfileCard } from '../hero/cards'
 import { FloatingCard } from '../hero/FloatingCard'
 import type { HeroPointer } from '../hero/useHeroPointer'
 import { useTheme } from '../theme'
@@ -112,9 +112,6 @@ export function HeroVisual({ frame, pointer, reduceMotion, pageVisible }: HeroVi
       )}
       <FloatingCard className="card-code" depth={-12} pointerX={pointer.x} pointerY={pointer.y} delay={0.5} reduceMotion={reduceMotion} pageVisible={pageVisible}>
         <ProfileCard reduceMotion={reduceMotion} active={active && !mobile} />
-      </FloatingCard>
-      <FloatingCard className="card-build" depth={14} pointerX={pointer.x} pointerY={pointer.y} delay={0.7} reduceMotion={reduceMotion} pageVisible={pageVisible} decorative={false}>
-        <BuildCard />
       </FloatingCard>
     </div>
   )

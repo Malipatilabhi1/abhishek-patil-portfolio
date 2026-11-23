@@ -19,18 +19,21 @@ function seeded(seed: number) {
   }
 }
 
-/** Banking: message lanes with packets moving between two systems (MT ⇄ MX). */
+/**
+ * Banking: message lanes with packets moving between two systems (MT ⇄ MX).
+ * Kept in the left ~58% (and drawn left-anchored) so the bottom-right letter never collides with it.
+ */
 function lanes(random: () => number) {
   return (
     <>
-      <rect x="34" y="40" width="22" height="100" rx="6" className="pv-node" />
-      <rect x="264" y="40" width="22" height="100" rx="6" className="pv-node" />
+      <rect x="24" y="40" width="22" height="100" rx="6" className="pv-node" />
+      <rect x="164" y="40" width="22" height="100" rx="6" className="pv-node" />
       {[0, 1, 2, 3].map((lane) => {
         const y = 56 + lane * 22
-        const x = 78 + random() * 150
+        const x = 58 + random() * 74
         return (
           <g key={lane}>
-            <line x1="62" y1={y} x2="258" y2={y} className="pv-line" strokeDasharray="3 6" />
+            <line x1="52" y1={y} x2="158" y2={y} className="pv-line" strokeDasharray="3 6" />
             <rect x={x} y={y - 5} width="26" height="10" rx="3" className={lane % 2 ? 'pv-dot' : 'pv-dot pv-strong'} />
           </g>
         )
@@ -75,6 +78,13 @@ const motifs: Record<Project['category'], (random: () => number) => ReactNode> =
   Personal: orbits,
 }
 
+/** Lanes are never cropped wider than the visual: they fit, pinned left, clear of the letter. */
+const motifAlign: Record<Project['category'], string> = {
+  Banking: 'xMinYMid meet',
+  Enterprise: 'xMidYMid slice',
+  Personal: 'xMidYMid slice',
+}
+
 type ProjectVisualProps = {
   project: Project
   size?: 'card' | 'large'
@@ -95,10 +105,12 @@ export function ProjectVisual({ project, size = 'card' }: ProjectVisualProps) {
   return (
     <div className={`project-visual project-visual-${size}`} style={style} aria-hidden="true">
       <div className="pv-grid" />
-      <svg className="pv-motif" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+      <svg className="pv-motif" viewBox="0 0 320 180" preserveAspectRatio={motifAlign[project.category]}>
         {motifs[project.category](seeded(seed))}
       </svg>
-      <span className="pv-initial">{project.monogram ?? project.title.charAt(0)}</span>
+      <span className="pv-initial-frame">
+        <span className="pv-initial">{project.monogram ?? project.title.charAt(0)}</span>
+      </span>
     </div>
   )
 }

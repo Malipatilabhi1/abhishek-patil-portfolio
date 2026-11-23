@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router'
-import { getSocialLinks, home, site } from '../content'
+import { getSocialLinks, home, profile, site } from '../content'
 import { navigation } from '../nav/navigation'
 import { socialIcons } from '../socialIcons'
 
@@ -49,7 +49,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {year} {home.name}</p>
+          <p>© {year} {profile.fullName}</p>
           <p>{site.credit}</p>
         </div>
       </div>

@@ -552,7 +552,7 @@ button {
 .marquee-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
 
 .marquee {
@@ -561,7 +561,8 @@ button {
   overflow: hidden;
   -webkit-user-select: none;
   user-select: none;
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+  /* Fully transparent at both edges, so a chip entering or leaving never shows half-cut text. */
+  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
 }
 
 .marquee-track {
@@ -648,7 +649,8 @@ button {
     linear-gradient(to bottom, var(--visual-line) 1px, transparent 1px);
   background-size: 44px 44px;
   background-position: center;
-  mask-image: radial-gradient(circle at center, #000 18%, transparent 62%);
+  /* Sized to the nearer edge and faded to fully transparent well inside it, so no square edge shows. */
+  mask-image: radial-gradient(closest-side circle at center, #000 10%, rgb(0 0 0 / 0.45) 50%, transparent 88%);
 }
 
 .visual-orbit {
@@ -732,25 +734,21 @@ button {
 
 /*
  * The A is centred and kept inside the middle ~40% of the visual's height
- * (see sceneScale in HeroScene.tsx), so cards live in the top and bottom bands.
+ * (see sceneScale in HeroScene.tsx), so the code card lives in the top band.
  */
 .card-code {
   inset: 1.5% auto auto -1.5%;
   /* Scales with the visual's width (it is a size container), so it never outgrows it. */
   font-size: clamp(0.72rem, 2.2cqi, 0.92rem);
 }
-.card-build { inset: auto -1.5% 1.5% auto; }
-
-.hero-visual[data-motion="true"] .card-build .floating-card-bob { animation-duration: 7s; animation-delay: -2s; }
 
 @keyframes bob {
   50% { transform: translateY(-8px); }
 }
 
 .code-card {
-  max-inline-size: 16em;
+  inline-size: max-content;
   padding: 0.55em 0.75em 0.65em;
-  overflow: hidden;
 }
 
 .card-chrome {
@@ -782,8 +780,14 @@ button {
   margin: 0;
   overflow: hidden;
   color: var(--text);
-  font: 500 0.78em/1.5 ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+  font: 500 12px/1.5 ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
   white-space: pre;
+}
+
+@media (min-width: 1024px) {
+  .code-card pre {
+    font-size: 13px;
+  }
 }
 
 .tok-kw { color: var(--code-keyword); }
@@ -804,55 +808,6 @@ button {
 
 @keyframes blink {
   50% { opacity: 0; }
-}
-
-.build-card {
-  display: grid;
-  gap: 0.6em;
-  padding: 0.75em 0.95em 0.8em;
-  border-radius: 14px;
-  color: var(--text);
-}
-
-.build-title {
-  font-size: 0.78em;
-  font-weight: 650;
-  white-space: nowrap;
-}
-
-.build-tools {
-  display: flex;
-  gap: 0.6em;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.build-tool {
-  display: grid;
-  justify-items: center;
-  gap: 0.25em;
-}
-
-.build-icon {
-  inline-size: 2.5em;
-  block-size: 2.5em;
-  display: grid;
-  place-items: center;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  color: var(--success);
-}
-
-.build-icon svg {
-  inline-size: 1.12em;
-  block-size: 1.12em;
-}
-
-.build-label {
-  color: var(--muted);
-  font-size: 0.64em;
-  font-weight: 600;
 }
 
 /* ---------- Scroll indicator ---------- */
@@ -1325,14 +1280,28 @@ button {
   opacity: 1;
 }
 
+/*
+ * One rule for every project letter, card or case study: sized from the visual's
+ * height (capped by its width), anchored bottom-right with the same inset, and the same bottom fade.
+ * The frame fills the visual and is the size container, so cqb is the visual's
+ * height however that height is set (aspect-ratio, fixed or grid-stretched).
+ */
+.pv-initial-frame {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
 .pv-initial {
   position: absolute;
-  inset: auto 5% -6% auto;
+  inset: auto 7cqb -9cqb auto;
   color: transparent;
   background: linear-gradient(180deg, var(--pv-text), transparent 90%);
   background-clip: text;
   -webkit-background-clip: text;
-  font-size: 30cqi;
+  /* The width cap only binds on near-square tiles (never at 16:9 or wider), keeping the letter clear of the motif. */
+  font-size: min(62cqb, 36cqi);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.05em;
@@ -1345,8 +1314,10 @@ button {
   border-radius: 18px;
 }
 
-.project-visual-large .pv-initial {
-  font-size: 22cqi;
+@media (min-width: 768px) {
+  .project-visual-large {
+    max-block-size: 420px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -2807,8 +2778,6 @@ textarea.input {
   .floating-card {
     font-size: 0.74rem;
   }
-
-  .card-build { inset: auto -2% -3% auto; }
 
   .hero-actions {
     flex-direction: column;

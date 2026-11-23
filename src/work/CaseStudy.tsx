@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router'
-import { getProjectLinks, type Project } from '../content'
+import { formatPeriod, getProjectLinks, type Project } from '../content'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { Section } from '../components/Section'
@@ -20,7 +20,7 @@ export function CaseStudy({ project }: { project: Project }) {
 
   const meta = [
     { term: 'Organisation', detail: project.org ?? 'Personal project' },
-    { term: 'Type', detail: project.kind },
+    { term: 'Period', detail: formatPeriod(project.period.start, project.period.end) },
     { term: 'Category', detail: project.category },
     ...(role ? [{ term: 'Role', detail: role.role }] : []),
   ]
@@ -52,17 +52,15 @@ export function CaseStudy({ project }: { project: Project }) {
           </Section>
         )}
 
-        {!isMtmx && (
-          <Section title="What I did">
-            <ul className="highlight-list">
-              {project.highlights.map((highlight, index) => (
-                <li key={highlight}>
-                  <Reveal delay={index * 0.07}>{highlight}</Reveal>
-                </li>
-              ))}
-            </ul>
-          </Section>
-        )}
+        <Section title="What I did">
+          <ul className="highlight-list">
+            {project.highlights.map((highlight, index) => (
+              <li key={highlight}>
+                <Reveal delay={index * 0.07}>{highlight}</Reveal>
+              </li>
+            ))}
+          </ul>
+        </Section>
 
         <Section title="Tech stack">
           <TechChips items={project.tech} />

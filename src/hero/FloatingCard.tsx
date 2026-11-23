@@ -12,11 +12,10 @@ type FloatingCardProps = {
   delay?: number
   reduceMotion: boolean
   pageVisible: boolean
-  decorative?: boolean
 }
 
 /** A glassmorphism card that drifts with the pointer to suggest depth. */
-export function FloatingCard({ children, className, depth, pointerX, pointerY, delay = 0, reduceMotion, pageVisible, decorative = true }: FloatingCardProps) {
+export function FloatingCard({ children, className, depth, pointerX, pointerY, delay = 0, reduceMotion, pageVisible }: FloatingCardProps) {
   const spring = { stiffness: 90, damping: 18, mass: 0.6 }
   const x = useSpring(useTransform(pointerX, (value) => value * depth), spring)
   const y = useSpring(useTransform(pointerY, (value) => value * depth), spring)
@@ -32,7 +31,7 @@ export function FloatingCard({ children, className, depth, pointerX, pointerY, d
     <motion.div
       className={`floating-card ${className ?? ''}`}
       style={parallax ? { x, y } : undefined}
-      aria-hidden={decorative || undefined}
+      aria-hidden="true"
       initial={reduceMotion || !pageVisible ? false : { opacity: 0, scale: 0.92, filter: 'blur(6px)' }}
       animate={{ opacity: 1, scale: 1, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }}
       transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
