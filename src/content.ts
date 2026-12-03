@@ -10,8 +10,7 @@ export const links = {
   /** Plain address (no "mailto:"). */
   email: 'abhishekpatil12128@gmail.com',
   /** File in public/. Prefix with "TODO: " to hide every resume link. */
-  // Hidden until a copy without the phone number is in public/; remove "TODO: " to show it again.
-  resume: 'TODO: /Abhishek_Patil_Resume.pdf',
+  resume: '/Abhishek_Patil_Resume.pdf',
 } as const
 
 export type LinkKey = keyof typeof links
