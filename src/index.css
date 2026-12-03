@@ -2799,8 +2799,12 @@ textarea.input {
     display: none;
   }
 
+  /* No full-screen hero on phones: it left empty bands above and below the text.
+     Sized to its content, the stats card peeks in at the bottom and invites a scroll. */
   .hero {
-    padding-block: 24px 48px;
+    align-content: start;
+    min-block-size: 0;
+    padding-block: 20px 16px;
   }
 
   .hero-grid {
