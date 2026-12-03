@@ -465,8 +465,7 @@ button {
     animation: status-pulse 2.4s ease-out infinite;
   }
 
-  :root[data-page-hidden] .status-dot::after,
-  .hero[data-motion-paused="true"] .status-dot::after {
+  :root[data-page-hidden] .status-dot::after {
     animation-play-state: paused;
   }
 }
@@ -549,14 +548,7 @@ button {
 
 /* ---------- Tech marquee ---------- */
 
-.marquee-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
 .marquee {
-  flex: 1;
   min-inline-size: 0;
   overflow: hidden;
   -webkit-user-select: none;
@@ -569,21 +561,6 @@ button {
   display: flex;
   inline-size: max-content;
   animation: marquee 30s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-.marquee-toggle {
-  flex: none;
-  border-radius: 50%;
-  background: transparent;
-}
-
-.marquee-toggle svg {
-  inline-size: 16px;
-  block-size: 16px;
 }
 
 .marquee-group {
@@ -2830,22 +2807,6 @@ textarea.input {
     gap: 24px;
   }
 
-  .hero-visual-wrap {
-    order: 0;
-  }
-
-  .hero-visual {
-    block-size: clamp(300px, 92vw, 340px);
-  }
-
-  .card-code {
-    display: none;
-  }
-
-  .floating-card {
-    font-size: 0.74rem;
-  }
-
   .hero-actions {
     flex-direction: column;
   }
@@ -2867,8 +2828,7 @@ textarea.input {
   }
 }
 
-:root[data-page-hidden] :is(.marquee-track, .visual-orbit-inner, .floating-card-bob, .caret),
-.hero[data-motion-paused="true"] :is(.marquee-track, .visual-orbit-inner, .floating-card-bob, .caret) {
+:root[data-page-hidden] :is(.marquee-track, .visual-orbit-inner, .floating-card-bob, .caret) {
   animation-play-state: paused !important;
 }
 
@@ -2881,10 +2841,6 @@ textarea.input {
 
   .marquee {
     mask-image: none;
-  }
-
-  .marquee-toggle {
-    display: none;
   }
 
   .marquee-track {
@@ -3602,7 +3558,6 @@ textarea.input {
   }
 }
 
-.hero[data-motion-paused="true"] .scroll-mouse i,
 :root[data-page-hidden] .scroll-mouse i,
 :root[data-page-hidden] .stats-strip::before,
 :root[data-page-hidden] .photo-ring,

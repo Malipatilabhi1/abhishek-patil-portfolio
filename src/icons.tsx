@@ -13,14 +13,6 @@ function Stroke({ children, ...props }: IconProps) {
   )
 }
 
-export function PlaybackIcon({ paused }: { paused: boolean }) {
-  return (
-    <Stroke>
-      {paused ? <path d="m9 5 11 7-11 7V5Z" /> : <path d="M9 5v14m6-14v14" />}
-    </Stroke>
-  )
-}
-
 export function ArrowIcon(props: IconProps) {
   return (
     <Stroke {...props}>

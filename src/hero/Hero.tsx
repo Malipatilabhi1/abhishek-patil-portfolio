@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useLayoutEffect, useRef } from 'react'
 import { motion, type Variants } from 'motion/react'
 import { Link } from 'react-router'
 import { getLink, getSocialLinks, home, homeSections, profile } from '../content'
@@ -13,7 +13,6 @@ import { TechMarquee } from './TechMarquee'
 import { useHeroPointer } from './useHeroPointer'
 
 const ease = [0.22, 1, 0.36, 1] as const
-const PAUSE_KEY = 'portfolio-marquee-paused'
 
 const headline: Variants = {
   hidden: {},
@@ -28,31 +27,16 @@ const word: Variants = {
 export function Hero() {
   const section = useRef<HTMLElement>(null)
   const visual = useRef<HTMLDivElement>(null)
-  const [motionPaused, setMotionPaused] = useState(() => {
-    try {
-      return localStorage.getItem(PAUSE_KEY) === 'true'
-    } catch {
-      return false
-    }
-  })
   const reduceMotion = useMediaQuery(queries.reducedMotion)
   const pageVisible = usePageVisibility()
   const finePointer = useMediaQuery(queries.finePointer)
+  // Phones skip the 3D "A" (and never download three.js): the About photo follows right after the hero.
+  const mobile = useMediaQuery(queries.mobile)
   const pointerMotion = finePointer && !reduceMotion && pageVisible
   const pointer = useHeroPointer(section, visual, pointerMotion)
   const skipEntrance = reduceMotion || !pageVisible
   const resume = getLink('resume')
   const socials = getSocialLinks()
-
-  function toggleMotion() {
-    const next = !motionPaused
-    setMotionPaused(next)
-    try {
-      localStorage.setItem(PAUSE_KEY, String(next))
-    } catch {
-      // The control still works when storage is unavailable.
-    }
-  }
 
   useLayoutEffect(() => {
     if (pageVisible) return
@@ -79,7 +63,7 @@ export function Hero() {
   }
 
   return (
-    <section ref={section} id="home-hero" className="hero" aria-labelledby="hero-heading" data-motion-paused={motionPaused}>
+    <section ref={section} id="home-hero" className="hero" aria-labelledby="hero-heading">
       <div className="hero-grid site-width">
         <div className="hero-copy">
           <motion.p className="status-pill" {...entrance(0)}>
@@ -143,17 +127,17 @@ export function Hero() {
           )}
 
           <motion.div className="hero-stack" {...entrance(6)}>
-            <TechMarquee paused={motionPaused} onToggle={toggleMotion} />
+            <TechMarquee />
           </motion.div>
         </div>
 
-        <motion.div className="hero-visual-wrap"
+        {!mobile && <motion.div className="hero-visual-wrap"
           initial={skipEntrance ? false : { opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, ease }}
         >
           <HeroVisual frame={visual} pointer={pointer} reduceMotion={reduceMotion} pageVisible={pageVisible} />
-        </motion.div>
+        </motion.div>}
       </div>
       <ScrollIndicator />
     </section>

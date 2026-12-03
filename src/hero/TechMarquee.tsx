@@ -1,5 +1,5 @@
 import { siNodedotjs, siReact, siThreedotjs, siTypescript, siVite } from 'simple-icons'
-import { BrandIcon, PlaybackIcon } from '../icons'
+import { BrandIcon } from '../icons'
 
 const stack = [
   { name: 'React', icon: siReact },
@@ -22,23 +22,17 @@ function Items({ duplicate = false }: { duplicate?: boolean }) {
   )
 }
 
-/** Infinite CSS marquee; collapses to a static wrapped list under reduced motion. */
-export function TechMarquee({ paused, onToggle }: { paused: boolean; onToggle: () => void }) {
-  const action = paused ? 'Resume looping Home animations' : 'Pause looping Home animations'
-
+/**
+ * Infinite CSS marquee that always runs (it only stops while the tab is hidden).
+ * Collapses to a static wrapped list when the visitor's system asks for reduced motion.
+ */
+export function TechMarquee() {
   return (
-    <div className="marquee-controls">
-      <div className="marquee">
-        <div className="marquee-track">
-          <Items />
-          <Items duplicate />
-        </div>
+    <div className="marquee">
+      <div className="marquee-track">
+        <Items />
+        <Items duplicate />
       </div>
-      <button type="button" className="icon-button marquee-toggle" aria-controls="home-hero"
-        aria-label={action} title={action} onClick={onToggle}
-      >
-        <PlaybackIcon paused={paused} />
-      </button>
     </div>
   )
 }
