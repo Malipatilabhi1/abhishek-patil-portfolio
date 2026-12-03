@@ -5,22 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Abhishek | %PORTFOLIO_ROLE%</title>
     <meta name="description" content="Portfolio of Abhishek Patil, %PORTFOLIO_ROLE%, with React, TypeScript, and Node.js experience." />
-    <meta name="author" content="Abhishek" />
+    <meta name="author" content="Abhishek Patil" />
     <meta name="theme-color" content="#151719" />
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
 
-    <!-- Add canonical and social preview metadata once the public URL and preview image are available. -->
+    <!-- Canonical is updated per page in App.tsx; social previews always show the home page card. -->
+    <link rel="canonical" href="%SITE_URL%/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Abhishek Patil" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:title" content="Abhishek Patil | %PORTFOLIO_ROLE%" />
+    <meta property="og:description" content="%PORTFOLIO_ROLE% with %YEARS%+ years building React, TypeScript and Node.js applications, including banking messaging platforms." />
+    <meta property="og:image" content="%SITE_URL%/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Abhishek Patil, %PORTFOLIO_ROLE%" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Abhishek Patil | %PORTFOLIO_ROLE%" />
+    <meta name="twitter:description" content="%PORTFOLIO_ROLE% with %YEARS%+ years building React, TypeScript and Node.js applications, including banking messaging platforms." />
+    <meta name="twitter:image" content="%SITE_URL%/og-image.png" />
 
-    <script>
-      try {
-        if (localStorage.getItem('portfolio-theme') === 'light') {
-          document.documentElement.dataset.theme = 'light'
-          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f4ec')
-        }
-      } catch {}
-    </script>
+    <script src="/theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes, useLocation, useParams } from 'react-router'
 import { MotionConfig, motion, useReducedMotion } from 'motion/react'
-import { chapters, home, profile, projects } from './content'
+import { chapters, home, profile, projects, site } from './content'
 import { ChapterPlaceholder } from './ChapterPlaceholder'
 import { Footer } from './components/Footer'
 import { Navbar } from './nav/Navbar'
@@ -18,9 +18,17 @@ const ContactPage = lazy(() => import('./contact/ContactPage').then((module) => 
 function Page({ title, children }: { title: string; children: ReactNode }) {
   const reduceMotion = useReducedMotion()
 
+  const { pathname } = useLocation()
+
   useEffect(() => {
     document.title = title === 'Home' ? `${home.name} | ${profile.role}` : `${title} | ${home.name}`
   }, [title])
+
+  // index.html points every page at the home URL; give each page its own canonical address.
+  useEffect(() => {
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (canonical) canonical.href = site.url + (pathname.replace(/\/+$/, '') || '/')
+  }, [pathname])
 
   return (
     <Suspense fallback={<p className="page site-width" role="status">Loading…</p>}>

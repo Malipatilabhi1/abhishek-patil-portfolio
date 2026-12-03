@@ -49,6 +49,8 @@ function toExternal(key: 'github' | 'linkedin', label: string): SocialLink | nul
 }
 
 export const site = {
+  /** Public address, no trailing slash. Used for canonical links, social previews, sitemap.xml and robots.txt. */
+  url: 'https://abhishekpatil-tau.vercel.app',
   tagline: 'Full stack engineer building fast, accessible interfaces and the services behind them.',
   credit: 'Built with React, TypeScript & Three.js',
 } as const
