@@ -1,10 +1,11 @@
 import { Link } from 'react-router'
-import { chapters, education, experience, getLink, projects, recognition, yearsOfExperience } from '../content'
+import { chapters, education, experience, getLink, recognition, yearsOfExperience } from '../content'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { Section } from '../components/Section'
 import { AwardIcon } from '../icons'
 import { queries, useMediaQuery } from '../useMediaQuery'
+import { clientProjectCount } from '../work/workModel'
 import { CountUp } from './CountUp'
 import { Timeline } from './Timeline'
 
@@ -17,7 +18,7 @@ export function ExperiencePage() {
   const stats = [
     { label: 'Years of experience', value: yearsOfExperience(), suffix: '+' },
     { label: 'Companies', value: experience.length },
-    { label: 'Client projects', value: projects.filter((project) => project.kind === 'Professional').length },
+    { label: 'Client projects', value: clientProjectCount() },
   ]
 
   return (

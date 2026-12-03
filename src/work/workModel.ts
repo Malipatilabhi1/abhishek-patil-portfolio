@@ -28,30 +28,6 @@ export function orderProjects(list: readonly Project[]): Project[] {
   return [...list].sort((a, b) => Number(b.featured) - Number(a.featured))
 }
 
-/**
- * Desktop bento on a 6-track grid, filled row by row so there are never holes:
- * - odd count: the first project is a full-width "lead" tile;
- * - then pairs: featured + featured = half/half, featured + standard = wide/narrow.
- */
-export type TileSize = 'lead' | 'half' | 'wide' | 'narrow'
-
-export function bentoSizes(list: readonly Project[]): TileSize[] {
-  const sizes: TileSize[] = []
-  let index = 0
-  if (list.length % 2 === 1) {
-    sizes.push('lead')
-    index = 1
-  }
-  for (; index < list.length; index += 2) {
-    const first = list[index]
-    const second = list[index + 1]
-    if (!first || !second) break
-    if (first.featured === second.featured) sizes.push('half', 'half')
-    else sizes.push(first.featured ? 'wide' : 'narrow', first.featured ? 'narrow' : 'wide')
-  }
-  return sizes
-}
-
 /** "Finonyx" matches "Finonyx Software Solutions"; "JK Tech" matches exactly. */
 export function orgMatches(company: string, org: string | undefined) {
   return !!org && (company === org || company.startsWith(`${org} `))
@@ -88,6 +64,12 @@ export function readFrom(state: unknown): string {
 }
 
 export function projectBadge(project: Project) {
-  if (project.confidential) return 'Client work · confidential'
-  return project.kind === 'Personal' ? 'Personal' : 'Client work'
+  if (project.kind === 'Personal') return 'Personal'
+  const label = project.inHouse ? `${project.org ?? 'In-house'} product` : 'Client work'
+  return project.confidential ? `${label} · confidential` : label
+}
+
+/** Professional work done for clients (in-house products are counted separately). */
+export function clientProjectCount() {
+  return projects.filter((project) => project.kind === 'Professional' && !project.inHouse).length
 }

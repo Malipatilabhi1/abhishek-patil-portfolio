@@ -174,3 +174,38 @@ export function AlertIcon(props: IconProps) {
     </Stroke>
   )
 }
+
+export function DownloadIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14" />
+    </Stroke>
+  )
+}
+
+export function BriefcaseIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <rect x="3.5" y="7" width="17" height="12.5" rx="2.5" />
+      <path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3.5 12.5h17" />
+    </Stroke>
+  )
+}
+
+export function LayersIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="m12 4 8.5 4.5L12 13 3.5 8.5 12 4Z" />
+      <path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16 12 20.5 20.5 16" />
+    </Stroke>
+  )
+}
+
+export function CalendarIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <rect x="4" y="5.5" width="16" height="14.5" rx="2.5" />
+      <path d="M8 3.5v4m8-4v4M4 10.5h16" />
+    </Stroke>
+  )
+}

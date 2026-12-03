@@ -3,8 +3,8 @@ import { useLocation, useSearchParams } from 'react-router'
 import { chapters, projects } from '../content'
 import { PageHeader } from '../components/PageHeader'
 import { queries, useMediaQuery } from '../useMediaQuery'
-import { ProjectCard } from './ProjectCard'
-import { bentoSizes, countFor, filterOptions, matchesFilter, orderProjects, parseCategory, type CategoryFilter } from './workModel'
+import { ProjectStack } from './ProjectStack'
+import { countFor, filterOptions, matchesFilter, orderProjects, parseCategory, type CategoryFilter } from './workModel'
 
 const chapter = chapters.find(({ path }) => path === '/work')
 
@@ -14,7 +14,6 @@ export function WorkPage() {
   const reduceMotion = useMediaQuery(queries.reducedMotion)
   const active = parseCategory(searchParams.get('category'))
   const visible = orderProjects(projects.filter((project) => matchesFilter(project, active)))
-  const sizes = bentoSizes(visible)
   const activeLabel = filterOptions.find(({ value }) => value === active)?.label ?? 'All'
   const transition = reduceMotion ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const }
 
@@ -54,32 +53,24 @@ export function WorkPage() {
         {`Showing ${visible.length} ${visible.length === 1 ? 'project' : 'projects'}${active === 'all' ? '' : ` in ${activeLabel}`}`}
       </p>
 
-      {visible.length === 0 ? (
-        <div className="glass-card work-empty">
-          <p>No projects in {activeLabel} yet.</p>
-          <button type="button" className="button button-secondary" onClick={() => select('all')}>Show all projects</button>
-        </div>
-      ) : (
-        <ul className="bento">
-          {/* initial={false}: the first paint is the final layout (no shift); animations run on filter changes only. */}
-          <AnimatePresence initial={false} mode="popLayout">
-            {visible.map((project, index) => (
-              <motion.li
-                key={project.slug}
-                className="bento-item"
-                data-size={sizes[index]}
-                layout={reduceMotion ? false : 'position'}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={transition}
-              >
-                <ProjectCard project={project} size={sizes[index] ?? 'half'} from={location.search} />
-              </motion.li>
-            ))}
-          </AnimatePresence>
-        </ul>
-      )}
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.div
+          key={active}
+          initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
+          transition={transition}
+        >
+          {visible.length === 0 ? (
+            <div className="glass-card work-empty">
+              <p>No projects in {activeLabel} yet.</p>
+              <button type="button" className="button button-secondary" onClick={() => select('all')}>Show all projects</button>
+            </div>
+          ) : (
+            <ProjectStack projects={visible} from={location.search} />
+          )}
+        </motion.div>
+      </AnimatePresence>
     </div>
   )
 }

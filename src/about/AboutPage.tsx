@@ -1,20 +1,14 @@
-import type { ComponentType, SVGProps } from 'react'
 import { Link } from 'react-router'
-import { about, chapters, skills, spokenLanguages, type AboutService } from '../content'
+import { about, chapters, skills, spokenLanguages } from '../content'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { Section } from '../components/Section'
-import { BrandIcon, DatabaseIcon, DeliveryIcon, FrontendIcon } from '../icons'
+import { BrandIcon } from '../icons'
 import { Portrait } from './Portrait'
+import { serviceIcons } from './serviceIcons'
 import { skillIcons } from './skillIcons'
 
 const chapter = chapters.find(({ path }) => path === '/about')
-
-const serviceIcons: Record<AboutService['icon'], ComponentType<SVGProps<SVGSVGElement>>> = {
-  frontend: FrontendIcon,
-  backend: DatabaseIcon,
-  delivery: DeliveryIcon,
-}
 
 export function AboutPage() {
   return (

@@ -9,8 +9,9 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/abhishek-patil-676393187',
   /** Plain address (no "mailto:"). */
   email: 'abhishekpatil12128@gmail.com',
-  // TODO: add public/resume.pdf, then remove the "TODO: " prefix to enable resume links.
-  resume: 'TODO: /resume.pdf',
+  /** File in public/. Prefix with "TODO: " to hide every resume link. */
+  // Hidden until a copy without the phone number is in public/; remove "TODO: " to show it again.
+  resume: 'TODO: /Abhishek_Patil_Resume.pdf',
 } as const
 
 export type LinkKey = keyof typeof links
@@ -130,13 +131,15 @@ export const experience: readonly Experience[] = [
     end: null,
     highlights: [
       'Build React and TypeScript interfaces, Node.js services and Oracle database changes for enterprise banking products.',
-      'Migrating product interfaces from Chakra UI to Material UI with reusable, responsive components.',
+      "Build the React frontend for QuantumBus, Finonyx's in-house banking API product for transaction monitoring, failure tracing, rate limits and access control.",
+      'Built 6+ proofs of concept for new products and customer demos.',
+      'Delivered UI features, enhancements and fixes across 8+ in-house products, including the Chakra UI to Material UI redesign of AMS.',
       'Work onsite with client teams through UAT, fixes, deployments and releases.',
       'Trace API and IBM MQ failures through logs and SQL, then ship and verify the fix.',
       'Package and deploy on Linux with Docker, NGINX and PM2, using Bitbucket PRs and Git release tags.',
       'Mentor junior frontend developers on React, TypeScript, reusable components and Git workflows.',
     ],
-    tech: ['React', 'TypeScript', 'Node.js', 'Oracle', 'Material UI', 'IBM MQ', 'Docker', 'NGINX'],
+    tech: ['React', 'TypeScript', 'Node.js', 'Redux Toolkit', 'Oracle', 'Material UI', 'IBM MQ', 'Docker', 'NGINX'],
   },
   {
     company: 'JK Tech',
@@ -181,11 +184,15 @@ export type Project = {
   period: { start: YearMonth; end: YearMonth | null }
   /** Letter on the generated project artwork; defaults to the title's first letter. */
   monogram?: string
+  /** Artwork motif; defaults to the category's (see ProjectVisual.tsx). */
+  motif?: 'gateway'
   highlights: readonly string[]
   tech: readonly string[]
   featured: boolean
   /** Client work under NDA: no screenshots, code or live links. */
   confidential: boolean
+  /** The employer's own product rather than client work. */
+  inHouse?: boolean
   links: ProjectLinks
 }
 
@@ -226,11 +233,13 @@ export const projects: readonly Project[] = [
     category: 'Banking',
     summary: 'Conversion and processing of cross-border payment messages between SWIFT MT and ISO 20022 MX / CBPR+ formats.',
     overview: 'A Finonyx banking product for cross-border payments, where messages move between SWIFT MT and ISO 20022 MX / CBPR+ formats. Every message has to be mapped field by field, pass XML schema validation and behave correctly across regional configurations.',
-    period: { start: '2025-08', end: null },
+    period: { start: '2025-09', end: null },
     highlights: [
       'Enhanced MT/MX and CBPR+ conversion and processing workflows across regional configurations.',
       'Worked on payment-message field mapping and XML schema validation.',
       'Linked return messages to their original payment references.',
+      'Spent 2.5 months onsite with the client for the Phase 1 production release, supporting UAT, fixes and go-live.',
+      'Delivered Phase 2 development and release, and continue with production support.',
     ],
     tech: ['Node.js', 'Oracle', 'IBM MQ', 'XML Schema'],
     featured: true,
@@ -246,7 +255,7 @@ export const projects: readonly Project[] = [
     category: 'Banking',
     summary: 'Messaging platform for bank operations teams, from approvals to reconciliation.',
     overview: 'Kuber is a Finonyx messaging platform for bank operations teams. Those teams need controlled approvals, secure sign-in and a way to check that reported message counts match what was actually processed. I built frontend and API changes for BIC mapping, maker-checker approvals and 2FA/OTP, implemented GHUB messaging workflows, and developed the reconciliation report on top of inward and outward message-event recording.',
-    period: { start: '2025-08', end: null },
+    period: { start: '2025-12', end: null },
     highlights: [
       'Built frontend and API changes for BIC mapping, maker-checker approvals and 2FA/OTP.',
       'Implemented GHUB messaging workflows.',
@@ -255,6 +264,31 @@ export const projects: readonly Project[] = [
     tech: ['React', 'TypeScript', 'Node.js', 'Oracle', 'Material UI'],
     featured: true,
     confidential: true,
+    links: {},
+  },
+  {
+    slug: 'quantumbus',
+    title: 'QuantumBus',
+    subtitle: 'Banking API management & monitoring',
+    org: 'Finonyx',
+    kind: 'Professional',
+    category: 'Banking',
+    summary: 'Banking API portal for monitoring transactions, tracing failed requests and controlling API traffic.',
+    overview: "QuantumBus (QBus) is Finonyx's in-house banking middleware product: it connects consuming applications, such as digital banking, with banking services and core banking systems. Its portal lets operations teams monitor API transactions, find which API failed and why, and cap requests per minute during busy hours. We built it as a proof of concept from September 2025 and demoed it to several banks; the first customer signed in October 2026, and demos to others continue. I build the React and TypeScript frontend alongside MTMX support, including the user, role and maker-checker administration that first customer asked for.",
+    period: { start: '2025-09', end: null },
+    monogram: 'Q',
+    motif: 'gateway',
+    highlights: [
+      'Building transaction monitoring views that trace API requests, show which API failed and surface the error details for troubleshooting.',
+      'Building rate-limit configuration screens that cap API requests per minute to protect services during busy hours.',
+      'Implemented permission-driven navigation and route guards that separate the IT administration workspace from the application workspace.',
+      "Built user and role management for the first customer's requirements, with maker-checker review, blocking self-authorization and limiting actions by record ownership.",
+      'Integrated API User workflows with backend services: refreshing records before sensitive actions, mapping statuses, showing backend versions and keeping drafts when creation fails.',
+    ],
+    tech: ['React', 'TypeScript', 'Redux Toolkit', 'Material UI', 'React Router', 'Axios', 'Vite'],
+    featured: true,
+    confidential: true,
+    inHouse: true,
     links: {},
   },
   {
@@ -334,7 +368,7 @@ export type SkillGroup = {
 
 export const skills: readonly SkillGroup[] = [
   { name: 'Languages', items: ['JavaScript', 'TypeScript', 'HTML5', 'CSS3', 'SQL'] },
-  { name: 'Frontend', items: ['React', 'Angular', 'Next.js', 'Material UI', 'Angular Material', 'Redux Toolkit', 'RxJS'] },
+  { name: 'Frontend', items: ['React', 'Angular', 'Next.js', 'Material UI', 'Angular Material', 'Redux Toolkit', 'React Router', 'Axios', 'RxJS'] },
   { name: 'Backend & data', items: ['Node.js', 'Express', 'REST APIs', 'WebSockets', 'Oracle', 'MySQL'] },
   { name: 'Banking & messaging', items: ['IBM MQ', 'SWIFT MT/MX', 'CBPR+', 'GHUB'] },
   { name: 'Delivery & tools', items: ['Docker', 'NGINX', 'PM2', 'Linux', 'Git', 'Bitbucket', 'Postman'] },
@@ -405,11 +439,13 @@ export type AboutService = {
 }
 
 export const about = {
-  /**
-   * Set to { src: '/abhishek.webp', width, height, alt } once public/abhishek.webp exists.
-   * While null, the page shows the monogram card instead.
-   */
-  photo: null as AboutPhoto | null,
+  /** Set to null to show the monogram card instead. */
+  photo: {
+    src: '/abhishek.webp',
+    width: 880,
+    height: 1173,
+    alt: 'Portrait of Abhishek Patil in a navy blazer and white shirt',
+  } as AboutPhoto | null,
   story: [
     `I'm ${profile.fullName}, a full stack engineer based in Bengaluru. For ${experienceLabel()} I've built and supported enterprise web applications, most recently banking platforms that process cross-border payment messages.`,
     'I started on the frontend at JK Tech, building React and Angular interfaces for a knowledge-graph platform and a recruitment app. At Finonyx I work across the whole stack: Node.js services, Oracle, IBM MQ and Linux deployments, often onsite with client teams through UAT and releases.',
@@ -499,4 +535,54 @@ export const home = {
   // Years come from experienceLabel() so the copy never goes stale.
   description:
     `I build fast, accessible web apps with React and TypeScript, plus the Node.js services and databases behind them. ${experienceLabel()} shipping enterprise and banking software, with a real love for motion and detail.`,
+} as const
+
+/** Copy for the sections below the hero on Home. Titles render `title` then `highlight` in the accent gradient. */
+export const homeSections = {
+  stats: {
+    label: 'At a glance',
+    technologies: 'Tools & technologies',
+  },
+  about: {
+    eyebrow: 'About me',
+    title: 'Software that',
+    highlight: 'holds up.',
+    text: [
+      `I'm ${profile.fullName}, a full stack engineer in Bengaluru with ${experienceLabel()} of building enterprise web apps, most recently banking platforms that move cross-border payment messages.`,
+      'I build React and TypeScript interfaces, the Node.js services behind them and the Oracle queries underneath, then stay with the release through UAT and production.',
+    ],
+    facts: {
+      location: 'Based in',
+      experience: 'Experience',
+      current: 'Currently at',
+      languages: 'Speaks',
+    },
+    more: 'More about me',
+  },
+  services: {
+    eyebrow: 'What I do',
+    title: 'From interface',
+    highlight: 'to infrastructure.',
+  },
+  work: {
+    eyebrow: 'Selected work',
+    title: 'Featured',
+    highlight: 'projects.',
+    all: 'View all work',
+  },
+  journey: {
+    eyebrow: 'Journey',
+    title: 'Where I have',
+    highlight: 'been.',
+    education: 'Education',
+    all: 'Full experience',
+  },
+  contact: {
+    eyebrow: 'Get in touch',
+    title: "Let's build something",
+    highlight: 'great together.',
+    text: "Have a role, a project or a question? I usually reply within a day.",
+    primary: 'Get in touch',
+  },
+  resume: 'Download CV',
 } as const

@@ -1,12 +1,14 @@
 import { Fragment, useLayoutEffect, useRef, useState } from 'react'
 import { motion, type Variants } from 'motion/react'
 import { Link } from 'react-router'
-import { home, profile } from '../content'
-import { ArrowIcon } from '../icons'
+import { getLink, getSocialLinks, home, homeSections, profile } from '../content'
+import { ArrowIcon, DownloadIcon } from '../icons'
 import { HeroVisual } from '../scene/HeroVisual'
+import { socialIcons } from '../socialIcons'
 import { usePageVisibility } from '../usePageVisibility'
 import { queries, useMediaQuery } from '../useMediaQuery'
 import { MagneticButton } from './MagneticButton'
+import { ScrollIndicator } from './ScrollIndicator'
 import { TechMarquee } from './TechMarquee'
 import { useHeroPointer } from './useHeroPointer'
 
@@ -39,6 +41,8 @@ export function Hero() {
   const pointerMotion = finePointer && !reduceMotion && pageVisible
   const pointer = useHeroPointer(section, visual, pointerMotion)
   const skipEntrance = reduceMotion || !pageVisible
+  const resume = getLink('resume')
+  const socials = getSocialLinks()
 
   function toggleMotion() {
     const next = !motionPaused
@@ -109,11 +113,36 @@ export function Hero() {
               </Link>
             </MagneticButton>
             <MagneticButton className="hero-action" strength={0.18} active={pointerMotion}>
-              <Link className="button button-secondary" to="/about">About Me</Link>
+              {resume ? (
+                <a className="button button-secondary" href={resume} download>
+                  <DownloadIcon className="button-icon" />
+                  {homeSections.resume}
+                </a>
+              ) : (
+                <Link className="button button-secondary" to="/about">About Me</Link>
+              )}
             </MagneticButton>
           </motion.div>
 
-          <motion.div className="hero-stack" {...entrance(5)}>
+          {socials.length > 0 && (
+            <motion.ul className="social-icons hero-social" aria-label="Social links" {...entrance(5)}>
+              {socials.map(({ key, label, href, external }) => {
+                const Icon = socialIcons[key]
+                return (
+                  <li key={key}>
+                    <a className="icon-button" href={href} title={label}
+                      aria-label={external ? `${label} (opens in a new tab)` : label}
+                      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                    >
+                      <Icon />
+                    </a>
+                  </li>
+                )
+              })}
+            </motion.ul>
+          )}
+
+          <motion.div className="hero-stack" {...entrance(6)}>
             <TechMarquee paused={motionPaused} onToggle={toggleMotion} />
           </motion.div>
         </div>
@@ -126,6 +155,7 @@ export function Hero() {
           <HeroVisual frame={visual} pointer={pointer} reduceMotion={reduceMotion} pageVisible={pageVisible} />
         </motion.div>
       </div>
+      <ScrollIndicator />
     </section>
   )
 }

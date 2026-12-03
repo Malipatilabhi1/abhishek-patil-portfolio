@@ -85,7 +85,7 @@ export function CaseStudy({ project }: { project: Project }) {
       {project.confidential && (
         <aside className="glass-card case-note" aria-label="About confidentiality">
           <p>
-            This is client work, so code, screenshots and data stay private. Happy to walk through it in an interview.
+            {project.inHouse ? `This is a ${project.org ?? 'company'} product` : 'This is client work'}, so code, screenshots and data stay private. Happy to walk through it in an interview.
           </p>
           <Link className="button button-secondary button-small" to="/contact">Get in touch</Link>
         </aside>

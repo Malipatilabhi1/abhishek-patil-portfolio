@@ -14,7 +14,6 @@ export function Portrait() {
         width={photo.width}
         height={photo.height}
         alt={photo.alt}
-        loading="lazy"
         decoding="async"
       />
     )

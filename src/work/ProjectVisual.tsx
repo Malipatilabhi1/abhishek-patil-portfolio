@@ -72,6 +72,31 @@ function orbits(random: () => number) {
   )
 }
 
+/**
+ * API gateway: consuming apps on the left route through a hub (with live traffic bars)
+ * to backend adapters on the right; one adapter is flagged, as a monitoring view would.
+ * Kept left of centre, like lanes, so the letter stays clear.
+ */
+function gateway(random: () => number) {
+  const rows = [50, 90, 130]
+  const flagged = Math.floor(random() * rows.length)
+  return (
+    <>
+      {rows.map((y) => <line key={`in${y}`} x1="50" y1={y} x2="88" y2="90" className="pv-line" />)}
+      {rows.map((y) => <line key={`out${y}`} x1="126" y1="90" x2="160" y2={y} className="pv-line" strokeDasharray="3 5" />)}
+      {rows.map((y) => <rect key={`app${y}`} x="22" y={y - 9} width="28" height="18" rx="5" className="pv-node" />)}
+      <rect x="88" y="56" width="38" height="68" rx="10" className="pv-node" />
+      {[0, 1, 2].map((bar) => {
+        const height = 12 + random() * 30
+        return <rect key={`bar${bar}`} x={96 + bar * 9} y={114 - height} width="5" height={height} rx="2" className={bar === 1 ? 'pv-dot pv-strong' : 'pv-dot'} />
+      })}
+      {rows.map((y, index) => (
+        <circle key={`svc${y}`} cx="170" cy={y} r={index === flagged ? 7 : 5} className={index === flagged ? 'pv-dot pv-strong' : 'pv-dot'} />
+      ))}
+    </>
+  )
+}
+
 const motifs: Record<Project['category'], (random: () => number) => ReactNode> = {
   Banking: lanes,
   Enterprise: graph,
@@ -105,8 +130,8 @@ export function ProjectVisual({ project, size = 'card' }: ProjectVisualProps) {
   return (
     <div className={`project-visual project-visual-${size}`} style={style} aria-hidden="true">
       <div className="pv-grid" />
-      <svg className="pv-motif" viewBox="0 0 320 180" preserveAspectRatio={motifAlign[project.category]}>
-        {motifs[project.category](seeded(seed))}
+      <svg className="pv-motif" viewBox="0 0 320 180" preserveAspectRatio={project.motif ? 'xMinYMid meet' : motifAlign[project.category]}>
+        {(project.motif === 'gateway' ? gateway : motifs[project.category])(seeded(seed))}
       </svg>
       <span className="pv-initial-frame">
         <span className="pv-initial">{project.monogram ?? project.title.charAt(0)}</span>
