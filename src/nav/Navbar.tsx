@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { LayoutGroup, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import { Link, NavLink } from 'react-router'
 import { home } from '../content'
+import { queries, useMediaQuery } from '../useMediaQuery'
 import { MobileMenu } from './MobileMenu'
 import { navigation } from './navigation'
 import { ThemeToggle } from './ThemeToggle'
@@ -11,6 +12,7 @@ const HIDE_AFTER = 140
 
 export function Navbar({ focusMain }: { focusMain: () => void }) {
   const { scrollY } = useScroll()
+  const reduceMotion = useMediaQuery(queries.reducedMotion)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const focusWithin = useRef(false)
@@ -60,7 +62,7 @@ export function Navbar({ focusMain }: { focusMain: () => void }) {
                       <motion.span
                         className="nav-indicator"
                         layoutId="active-navigation"
-                        transition={{ type: 'spring', stiffness: 420, damping: 36 }}
+                        transition={{ duration: reduceMotion ? 0 : 0.21, ease: [0.22, 1, 0.36, 1] }}
                         aria-hidden="true"
                       />
                     )}

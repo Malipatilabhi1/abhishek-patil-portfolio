@@ -1,13 +1,15 @@
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes, useLocation, useParams } from 'react-router'
-import { MotionConfig, motion, useReducedMotion } from 'motion/react'
+import { MotionConfig, motion } from 'motion/react'
 import { chapters, projects } from './content'
 import { ChapterPlaceholder } from './ChapterPlaceholder'
 import { Footer } from './components/Footer'
+import { RouteSkeleton } from './components/RouteSkeleton'
 import { Navbar } from './nav/Navbar'
 import { NotFound } from './NotFound'
 import { getPageMetadata } from './metadata'
 import { usePageVisibility } from './usePageVisibility'
+import { queries, useMediaQuery } from './useMediaQuery'
 
 const Home = lazy(() => import('./Home').then((module) => ({ default: module.Home })))
 const WorkPage = lazy(() => import('./work/WorkPage').then((module) => ({ default: module.WorkPage })))
@@ -16,15 +18,28 @@ const ExperiencePage = lazy(() => import('./experience/ExperiencePage').then((mo
 const AboutPage = lazy(() => import('./about/AboutPage').then((module) => ({ default: module.AboutPage })))
 const ContactPage = lazy(() => import('./contact/ContactPage').then((module) => ({ default: module.ContactPage })))
 
-function Page({ title, children }: { title: string; children: ReactNode }) {
-  const reduceMotion = useReducedMotion()
+function RouteLoading({ pathname }: { pathname: string }) {
+  const [announcement, setAnnouncement] = useState('')
+  useEffect(() => {
+    // Let the live region mount before adding its announcement.
+    const frame = requestAnimationFrame(() => setAnnouncement('Loading page…'))
+    return () => cancelAnimationFrame(frame)
+  }, [])
+
+  return <RouteSkeleton pathname={pathname} announcement={announcement} />
+}
+
+function Page({ children }: { children: ReactNode }) {
+  const reduceMotion = useMediaQuery(queries.reducedMotion)
+  const { pathname } = useLocation()
 
   return (
-    <Suspense fallback={<p className="page site-width route-loading" role="status">Loading…</p>}>
+    <Suspense fallback={<RouteLoading pathname={pathname} />}>
       <motion.div
-        initial={title === 'Home' || reduceMotion ? false : { opacity: 0.75, y: 5 }}
+        className="route-content"
+        initial={reduceMotion ? false : { opacity: 0.88, y: 4 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.22, ease: 'easeOut' }}
+        transition={{ duration: reduceMotion ? 0 : 0.21, ease: 'easeOut' }}
       >
         {children}
       </motion.div>
@@ -35,8 +50,8 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
 function CaseStudyRoute() {
   const { slug } = useParams()
   const project = projects.find((item) => item.slug === slug?.toLowerCase())
-  if (!project) return <Page title="Page not found"><NotFound /></Page>
-  return <Page title={project.title}><CaseStudy project={project} /></Page>
+  if (!project) return <Page><NotFound /></Page>
+  return <Page><CaseStudy project={project} /></Page>
 }
 
 function Portfolio() {
@@ -98,19 +113,19 @@ function Portfolio() {
       <Navbar focusMain={focusMain} />
       <main id="main-content" ref={main} tabIndex={-1}>
         <Routes location={location} key={location.pathname}>
-          <Route path="/" element={<Page title="Home"><Home /></Page>} />
-          <Route path="/work" element={<Page title="Work"><WorkPage /></Page>} />
+          <Route path="/" element={<Page><Home /></Page>} />
+          <Route path="/work" element={<Page><WorkPage /></Page>} />
           <Route path="/work/:slug" element={<CaseStudyRoute />} />
-          <Route path="/experience" element={<Page title="Experience"><ExperiencePage /></Page>} />
-          <Route path="/about" element={<Page title="About"><AboutPage /></Page>} />
-          <Route path="/contact" element={<Page title="Contact"><ContactPage /></Page>} />
+          <Route path="/experience" element={<Page><ExperiencePage /></Page>} />
+          <Route path="/about" element={<Page><AboutPage /></Page>} />
+          <Route path="/contact" element={<Page><ContactPage /></Page>} />
           {/* Fallback for any future chapter that doesn't have its own page yet. */}
           {chapters.filter(({ path }) => !['/work', '/experience', '/about', '/contact'].includes(path)).map(({ path, title, eyebrow, intro }) => (
             <Route key={path} path={path} element={
-              <Page title={title}><ChapterPlaceholder title={title} eyebrow={eyebrow} intro={intro} /></Page>
+              <Page><ChapterPlaceholder title={title} eyebrow={eyebrow} intro={intro} /></Page>
             } />
           ))}
-          <Route path="*" element={<Page title="Page not found"><NotFound /></Page>} />
+          <Route path="*" element={<Page><NotFound /></Page>} />
         </Routes>
       </main>
       <Footer />

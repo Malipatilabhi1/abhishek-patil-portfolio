@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router'
 import { formatPeriod, getProjectLinks, type Project } from '../content'
 import { PageHeader } from '../components/PageHeader'
@@ -5,6 +6,7 @@ import { Section } from '../components/Section'
 import { ArrowIcon } from '../icons'
 import { MtmxStory } from './MtmxStory'
 import { TechChips } from './TechChips'
+import { WorkflowDiagram } from './WorkflowDiagram'
 import { experienceFor, neighbours, readFrom, type WorkLocationState } from './workModel'
 
 export function CaseStudy({ project }: { project: Project }) {
@@ -61,12 +63,14 @@ export function CaseStudy({ project }: { project: Project }) {
               ))}
             </ul>
             {project.workflow && (
-              <figure className="glass-card case-workflow">
+              <WorkflowDiagram className="glass-card case-workflow">
                 <figcaption>{project.workflow.title}</figcaption>
                 <ol>
-                  {project.workflow.steps.map((step) => <li key={step}>{step}</li>)}
+                  {project.workflow.steps.map((step, index) => (
+                    <li key={step} style={{ '--diagram-step': index } as CSSProperties}>{step}</li>
+                  ))}
                 </ol>
-              </figure>
+              </WorkflowDiagram>
             )}
           </Section>
         )}

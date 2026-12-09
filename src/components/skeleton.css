@@ -1,0 +1,179 @@
+.route-loading {
+  min-block-size: calc(100svh - var(--header-height));
+}
+
+.skeleton-shape {
+  display: block;
+  inline-size: min(100%, var(--skeleton-width, 100%));
+  min-inline-size: 0;
+  block-size: 0.85rem;
+  border: 0;
+  border-radius: 5px;
+  background: var(--surface-raised);
+}
+
+.skeleton-lines,
+.skeleton-card-body {
+  display: grid;
+  align-content: center;
+  gap: 12px;
+}
+
+.skeleton-eyebrow {
+  inline-size: 94px;
+  block-size: 0.75rem;
+  margin-block-end: 14px;
+}
+
+.skeleton-title {
+  block-size: clamp(2.5rem, 1.35rem + 4.6vw, 5.1rem);
+  inline-size: min(43%, 245px);
+}
+
+.skeleton-title-experience,
+.skeleton-title-project {
+  inline-size: min(90%, 415px);
+}
+
+.skeleton-intro {
+  inline-size: 100%;
+  padding-block: 6px;
+}
+
+.skeleton-subheading {
+  block-size: 1.55rem;
+}
+
+.case-body .skeleton-subheading {
+  margin-block-end: 16px;
+}
+
+.skeleton-action,
+.skeleton-icon,
+.skeleton-field,
+.skeleton-filter {
+  block-size: 44px;
+  border-radius: 10px;
+}
+
+.skeleton-action {
+  inline-size: 163px;
+  block-size: 49px;
+}
+
+.skeleton-icon {
+  inline-size: 44px;
+}
+
+.skeleton-pills {
+  block-size: 34px;
+  border-radius: 999px;
+}
+
+.skeleton-status {
+  inline-size: 152px;
+  block-size: 34px;
+  border-radius: 999px;
+}
+
+.skeleton-home-name {
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 0.18em;
+  inline-size: min(96%, 490px);
+  block-size: 1.95em;
+}
+
+.skeleton-home-name .skeleton-shape {
+  block-size: 100%;
+}
+
+.skeleton-home-role {
+  inline-size: min(90%, 280px);
+  block-size: 1.1rem;
+}
+
+.hero-headline .skeleton-shape { block-size: 0.82em; }
+.hero-description .skeleton-lines { gap: 14px; }
+
+.skeleton-code {
+  position: absolute;
+  inset: 2% auto auto 0;
+  inline-size: min(70%, 260px);
+  block-size: 106px;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.skeleton-project-art {
+  block-size: 100%;
+  min-block-size: 154px;
+  border-radius: 0;
+  background: var(--accent-soft);
+}
+
+.skeleton-card-body.project-card-body {
+  min-block-size: 194px;
+}
+
+.skeleton-back-link {
+  display: block;
+  inline-size: 80px;
+  block-size: 0.85rem;
+  margin-block: 15px calc(29px + clamp(12px, 2vw, 20px));
+}
+
+.skeleton-portrait.portrait-photo {
+  background: var(--surface-raised);
+}
+
+.skeleton-message {
+  block-size: 155px;
+}
+
+.startup-header {
+  min-block-size: var(--header-height);
+}
+
+.startup-header .header-inner {
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.startup-header .header-actions {
+  justify-self: end;
+}
+
+.startup-header .menu-toggle {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .startup-header .header-inner { grid-template-columns: 1fr auto; }
+  .startup-nav { display: none; }
+  .startup-header .menu-toggle { display: block; }
+}
+
+@media (max-width: 767px) {
+  .hero-actions .skeleton-action { inline-size: clamp(132px, 40vw, 163px); }
+  .skeleton-code { inset: auto auto 8px 0; block-size: 82px; }
+}
+
+@media (max-width: 479px) {
+  .skeleton-filter { inline-size: 100%; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton-region {
+    animation: skeleton-pulse 1.6s ease-in-out infinite;
+  }
+
+  :root[data-page-hidden] .skeleton-region {
+    animation-play-state: paused;
+  }
+
+  @keyframes skeleton-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.72; }
+  }
+}

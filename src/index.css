@@ -1,3 +1,5 @@
+@import './components/skeleton.css';
+
 :root {
   color-scheme: dark;
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
@@ -162,10 +164,6 @@ button {
 
 #main-content:focus {
   outline: none;
-}
-
-.route-loading {
-  min-block-size: calc(100svh - var(--header-height));
 }
 
 /* ---------- Header ---------- */
@@ -409,6 +407,10 @@ button {
 .button-secondary:hover {
   border-color: var(--accent);
   background: var(--surface-raised);
+}
+
+:is(.button, .icon-button, .filter-button, .project-card-compact):active {
+  filter: brightness(0.94);
 }
 
 .magnetic {
@@ -1017,6 +1019,7 @@ button {
 /* ---------- Work: stacking cards ---------- */
 
 .stack {
+  position: relative;
   display: grid;
   gap: clamp(16px, 2vw, 24px);
   margin: 0;
@@ -1045,7 +1048,7 @@ button {
  * Deck effect: each card sticks a little lower than the one before, so the
  * earlier cards peek out above it. Keep in sync with STACKING in ProjectStack.tsx.
  */
-@media (min-width: 900px) and (min-height: 640px) {
+@media (min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
   .stack {
     gap: 14vh;
     padding-block-end: 2vh;
@@ -1054,6 +1057,14 @@ button {
   .stack-item {
     position: sticky;
     top: calc(96px + var(--i, 0) * 18px);
+  }
+
+  .stack-item:focus-within {
+    z-index: 4;
+  }
+
+  .stack-item:focus-within .stack-shade {
+    opacity: 0 !important;
   }
 
   .stack .project-card {
@@ -1089,10 +1100,6 @@ button {
   transition: border-color 200ms ease;
 }
 
-.project-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
-}
-
 .project-card-media {
   position: relative;
   min-inline-size: 0;
@@ -1104,10 +1111,6 @@ button {
 
 .project-card .pv-motif {
   transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.project-card:hover .pv-motif {
-  transform: scale(1.06);
 }
 
 .project-card-body {
@@ -1204,10 +1207,6 @@ button {
   block-size: 1em;
   flex: none;
   transition: transform 200ms ease;
-}
-
-.project-card:hover .project-arrow, .project-card:has(.project-link:focus-visible) .project-arrow {
-  transform: translateX(4px);
 }
 
 .project-badge {
@@ -1445,11 +1444,29 @@ button {
 }
 
 .case-workflow li {
+  position: relative;
   padding: 7px 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--accent-soft);
   font-size: 0.85rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .case-workflow[data-diagram-played="true"] li::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border: 1px solid var(--accent);
+    border-radius: inherit;
+    opacity: 0;
+    pointer-events: none;
+    animation: workflow-step 440ms ease-in-out calc(90ms + var(--diagram-step) * 290ms) 1;
+  }
+
+  @keyframes workflow-step {
+    45% { opacity: 0.88; }
+  }
 }
 
 .highlight-list {
@@ -3387,13 +3404,45 @@ textarea.input {
   margin-block-start: auto;
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) {
   .project-card-compact {
-    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease;
   }
 
-  .project-card-compact:hover {
-    transform: translateY(-6px);
+  .project-card-compact:has(.project-link:focus-visible) {
+    transform: translateY(-3px);
+  }
+
+  .project-card:has(.project-link:focus-visible) .pv-motif {
+    transform: scale(1.045);
+  }
+
+  .project-card:has(.project-link:focus-visible) .project-arrow {
+    transform: translateX(4px);
+  }
+
+  .project-card-compact:has(.project-link:active) {
+    transform: translateY(0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--glass-border));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-card-compact:hover:not(:has(.project-link:active)) {
+    transform: translateY(-3px);
+  }
+
+  .project-card:hover .pv-motif {
+    transform: scale(1.045);
+  }
+
+  .project-card:hover .project-arrow {
+    transform: translateX(4px);
   }
 }
 

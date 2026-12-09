@@ -178,13 +178,26 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .mtmx-panel:not([hidden]) .mtmx-panel-content {
-    animation: mtmx-chapter-in 180ms ease-out both;
+  .mtmx-connector {
+    position: relative;
   }
 
-  @keyframes mtmx-chapter-in {
-    from { opacity: 0.65; }
-    to { opacity: 1; }
+  .mtmx-diagram[data-diagram-played="true"] .mtmx-connector::after {
+    content: "";
+    position: absolute;
+    inset: -0.18em auto auto -0.15em;
+    inline-size: 5px;
+    block-size: 5px;
+    border-radius: 50%;
+    background: var(--pv-dot);
+    opacity: 0;
+    animation: mtmx-message 480ms ease-in-out calc(100ms + var(--diagram-step) * 360ms) 1;
+  }
+
+  @keyframes mtmx-message {
+    0% { opacity: 0; transform: translateX(-0.22em); }
+    25%, 70% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(1.12em); }
   }
 }
 

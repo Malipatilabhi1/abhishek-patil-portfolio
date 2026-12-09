@@ -1,4 +1,4 @@
-import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
+import { LayoutGroup, motion } from 'motion/react'
 import { useLocation, useSearchParams } from 'react-router'
 import { chapters, projects } from '../content'
 import { PageHeader } from '../components/PageHeader'
@@ -15,7 +15,6 @@ export function WorkPage() {
   const active = parseCategory(searchParams.get('category'))
   const visible = projects.filter((project) => matchesFilter(project, active))
   const activeLabel = filterOptions.find(({ value }) => value === active)?.label ?? 'All'
-  const transition = reduceMotion ? { duration: 0 } : { duration: 0.35, ease: [0.22, 1, 0.36, 1] as const }
 
   function select(value: CategoryFilter) {
     if (value === active) return
@@ -54,24 +53,13 @@ export function WorkPage() {
         {`Showing ${visible.length} ${visible.length === 1 ? 'project' : 'projects'}${active === 'all' ? '' : ` in ${activeLabel}`}`}
       </p>
 
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={active}
-          initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: reduceMotion ? 0 : -8 }}
-          transition={transition}
-        >
-          {visible.length === 0 ? (
-            <div className="glass-card work-empty">
-              <p>No projects in {activeLabel} yet.</p>
-              <button type="button" className="button button-secondary" onClick={() => select('all')}>Show all projects</button>
-            </div>
-          ) : (
-            <ProjectStack projects={visible} from={location.search} />
-          )}
-        </motion.div>
-      </AnimatePresence>
+      <ProjectStack projects={visible} from={location.search} />
+      {visible.length === 0 && (
+        <div className="glass-card work-empty">
+          <p>No projects in {activeLabel} yet.</p>
+          <button type="button" className="button button-secondary" onClick={() => select('all')}>Show all projects</button>
+        </div>
+      )}
     </div>
   )
 }

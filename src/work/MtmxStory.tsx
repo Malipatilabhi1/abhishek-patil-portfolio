@@ -1,5 +1,6 @@
-import { Fragment, useId, useRef, useState, type KeyboardEvent } from 'react'
+import { Fragment, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
 import { mtmxChapters } from '../content'
+import { WorkflowDiagram } from './WorkflowDiagram'
 import './mtmx-story.css'
 
 export function MtmxStory() {
@@ -72,14 +73,17 @@ export function MtmxStory() {
                 <p>{chapter.contribution}</p>
               </div>
             </div>
-            <figure className="project-visual mtmx-diagram" data-chapter={chapter.id}>
+            <WorkflowDiagram className="project-visual mtmx-diagram" data-chapter={chapter.id}>
               <div className="pv-grid" aria-hidden="true" />
               <figcaption>Conceptual flow</figcaption>
               <div className="mtmx-flow" role="img" aria-label={chapter.flowDescription}>
                 {chapter.flow.map((node, nodeIndex) => (
                   <Fragment key={node}>
                     {nodeIndex > 0 && (
-                      <span className="mtmx-connector" aria-hidden="true">{chapter.id === 'conversion' ? '—' : '→'}</span>
+                      <span className="mtmx-connector" aria-hidden="true"
+                        style={{ '--diagram-step': nodeIndex - 1 } as CSSProperties}>
+                        {chapter.id === 'conversion' ? '—' : '→'}
+                      </span>
                     )}
                     <span className="mtmx-node" aria-hidden="true">
                       <span className="mtmx-packet" />
@@ -88,7 +92,7 @@ export function MtmxStory() {
                   </Fragment>
                 ))}
               </div>
-            </figure>
+            </WorkflowDiagram>
           </div>
         </div>
       ))}
