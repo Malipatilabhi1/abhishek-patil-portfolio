@@ -131,14 +131,12 @@ export const experience: readonly Experience[] = [
     start: '2025-08',
     end: null,
     highlights: [
-      'Build React and TypeScript interfaces, Node.js services and Oracle database changes for enterprise banking products.',
-      "Build the React frontend for QuantumBus, Finonyx's in-house banking API product for transaction monitoring, failure tracing, rate limits and access control.",
-      'Built 6+ proofs of concept for new products and customer demos.',
-      'Delivered UI features, enhancements and fixes across 8+ in-house products, including the Chakra UI to Material UI redesign of AMS.',
-      'Work onsite with client teams through UAT, fixes, deployments and releases.',
-      'Trace API and IBM MQ failures through logs and SQL, then ship and verify the fix.',
-      'Package and deploy on Linux with Docker, NGINX and PM2, using Bitbucket PRs and Git release tags.',
-      'Mentor junior frontend developers on React, TypeScript, reusable components and Git workflows.',
+      'Build the QuantumBus frontend, including permission-based navigation and maker-checker administration.',
+      'Deliver cross-border payments and reconciliation features, from interface and API changes through database work.',
+      'Support client teams onsite through UAT, defect fixes and production rollout. Trace API and messaging failures through logs and database queries, then verify the fixes.',
+      'Package and deploy banking applications on Linux, using pull requests and release tags to track changes.',
+      'Delivered UI changes across 8+ in-house products, including the AMS redesign, and built 6+ proofs of concept for new products and demos.',
+      'Mentor junior frontend developers on reusable components, TypeScript and Git workflows.',
     ],
     tech: ['React', 'TypeScript', 'Node.js', 'Redux Toolkit', 'Oracle', 'Material UI', 'IBM MQ', 'Docker', 'NGINX'],
   },
@@ -179,7 +177,7 @@ export type Project = {
   category: ProjectCategory
   /** One sentence. */
   summary: string
-  /** Case-study Overview, 2–3 sentences: context, the problem, my part. The section is hidden when unset. */
+  /** Problem or context for the case study. */
   overview?: string
   /** When I worked on it; shown on the case study via formatPeriod(). end is null while ongoing. */
   period: { start: YearMonth; end: YearMonth | null }
@@ -187,7 +185,10 @@ export type Project = {
   monogram?: string
   /** Artwork motif; defaults to the category's (see ProjectVisual.tsx). */
   motif?: 'gateway'
-  highlights: readonly string[]
+  contributions: readonly { title: string; text: string }[]
+  inProgress?: string
+  outcome?: { title: string; text: string }
+  workflow?: { title: string; steps: readonly string[] }
   tech: readonly string[]
   featured: boolean
   /** Client work under NDA: no screenshots, code or live links. */
@@ -218,7 +219,7 @@ export const mtmxChapters = [
     id: 'returns',
     title: 'Return-reference linking',
     explanation: 'A return message needs a way to point back to the payment it refers to.',
-    contribution: 'I linked return messages to their original payment references.',
+    contribution: 'I linked the return message back to the original payment reference so the return could be traced to the payment it refers to.',
     flow: ['Return message', 'Original payment reference'],
     flowDescription: 'A return message points back to the original payment reference.',
   },
@@ -226,25 +227,28 @@ export const mtmxChapters = [
 
 export const projects: readonly Project[] = [
   {
-    slug: 'mtmx',
-    title: 'MTMX',
-    subtitle: 'SWIFT MT/MX & CBPR+ messaging',
+    slug: 'quantumbus',
+    title: 'QuantumBus',
+    subtitle: 'Banking API management & monitoring',
     org: 'Finonyx',
     kind: 'Professional',
     category: 'Banking',
-    summary: 'Conversion and processing of cross-border payment messages between SWIFT MT and ISO 20022 MX / CBPR+ formats.',
-    overview: 'A Finonyx banking product for cross-border payments, where messages move between SWIFT MT and ISO 20022 MX / CBPR+ formats. Every message has to be mapped field by field, pass XML schema validation and behave correctly across regional configurations.',
+    summary: 'Banking API portal for monitoring transactions, tracing failed requests and controlling API traffic.',
+    overview: "QuantumBus is Finonyx's in-house middleware for connecting applications such as digital banking to bank services. I build the portal frontend, including the administration tools that control who can access each workspace and approve changes.",
     period: { start: '2025-09', end: null },
-    highlights: [
-      'Enhanced MT/MX and CBPR+ conversion and processing workflows across regional configurations.',
-      'Worked on payment-message field mapping and XML schema validation.',
-      'Linked return messages to their original payment references.',
-      'Spent 2.5 months onsite with the client for the Phase 1 production release, supporting UAT, fixes and go-live.',
-      'Delivered Phase 2 development and release, and continue with production support.',
+    monogram: 'Q',
+    motif: 'gateway',
+    contributions: [
+      { title: 'Navigation and route guards', text: 'I used permissions to decide which navigation items to display and added route guards for direct navigation. The guards separate the IT administration workspace from the application workspace.' },
+      { title: 'Maker-checker review', text: 'I built user and role management with review states. The frontend blocks self-approval and limits actions based on record ownership.' },
+      { title: 'API User records and history', text: 'I integrated the frontend with the API User services, mapped backend statuses to the UI and displayed backend record versions. The UI refreshes records before sensitive actions and keeps the draft if creation fails, so users can try again without re-entering their work.' },
     ],
-    tech: ['Node.js', 'Oracle', 'IBM MQ', 'XML Schema'],
+    workflow: { title: 'Conceptual maker-checker flow', steps: ['Maker submits change', 'Eligible checker reviews', 'Checker can approve'] },
+    inProgress: 'I’m building transaction monitoring views to trace API requests and show where they failed, alongside configuration screens for requests-per-minute limits.',
+    tech: ['React', 'TypeScript', 'Redux Toolkit', 'Material UI', 'React Router', 'Axios', 'Vite'],
     featured: true,
     confidential: true,
+    inHouse: true,
     links: {},
   },
   {
@@ -255,41 +259,17 @@ export const projects: readonly Project[] = [
     kind: 'Professional',
     category: 'Banking',
     summary: 'Messaging platform for bank operations teams, from approvals to reconciliation.',
-    overview: 'Kuber is a Finonyx messaging platform for bank operations teams. Those teams need controlled approvals, secure sign-in and a way to check that reported message counts match what was actually processed. I built frontend and API changes for BIC mapping, maker-checker approvals and 2FA/OTP, implemented GHUB messaging workflows, and developed the reconciliation report on top of inward and outward message-event recording.',
+    overview: 'Bank operations teams use Kuber to manage messages and approvals. During reconciliation, they need to check whether reported message totals match the messages the system actually processed.',
     period: { start: '2025-12', end: null },
-    highlights: [
-      'Built frontend and API changes for BIC mapping, maker-checker approvals and 2FA/OTP.',
-      'Implemented GHUB messaging workflows.',
-      'Developed a reconciliation report comparing reported and actual message counts, backed by message-event recording for inward and outward processing.',
+    contributions: [
+      { title: 'Reconciliation reporting', text: 'I built the report that compares reported message counts with actual counts derived from recorded inward and outward processing events.' },
+      { title: 'Messaging and approvals', text: 'I implemented GHUB messaging workflows and built frontend and API changes for BIC mapping, maker-checker approvals and 2FA/OTP.' },
     ],
+    workflow: { title: 'Conceptual reconciliation flow', steps: ['Record inward and outward events', 'Count processed messages', 'Compare actual and reported counts'] },
+    outcome: { title: 'How operations uses it', text: 'The comparison gives operations teams a way to check whether totals match and spot discrepancies to investigate.' },
     tech: ['React', 'TypeScript', 'Node.js', 'Oracle', 'Material UI'],
     featured: true,
     confidential: true,
-    links: {},
-  },
-  {
-    slug: 'quantumbus',
-    title: 'QuantumBus',
-    subtitle: 'Banking API management & monitoring',
-    org: 'Finonyx',
-    kind: 'Professional',
-    category: 'Banking',
-    summary: 'Banking API portal for monitoring transactions, tracing failed requests and controlling API traffic.',
-    overview: "QuantumBus (QBus) is Finonyx's in-house banking middleware product: it connects consuming applications, such as digital banking, with banking services and core banking systems. Its portal lets operations teams monitor API transactions, find which API failed and why, and cap requests per minute during busy hours. We built it as a proof of concept from September 2025 and demoed it to several banks; the first customer signed in October 2026, and demos to others continue. I build the React and TypeScript frontend alongside MTMX support, including the user, role and maker-checker administration that first customer asked for.",
-    period: { start: '2025-09', end: null },
-    monogram: 'Q',
-    motif: 'gateway',
-    highlights: [
-      'Building transaction monitoring views that trace API requests, show which API failed and surface the error details for troubleshooting.',
-      'Building rate-limit configuration screens that cap API requests per minute to protect services during busy hours.',
-      'Implemented permission-driven navigation and route guards that separate the IT administration workspace from the application workspace.',
-      "Built user and role management for the first customer's requirements, with maker-checker review, blocking self-authorization and limiting actions by record ownership.",
-      'Integrated API User workflows with backend services: refreshing records before sensitive actions, mapping statuses, showing backend versions and keeping drafts when creation fails.',
-    ],
-    tech: ['React', 'TypeScript', 'Redux Toolkit', 'Material UI', 'React Router', 'Axios', 'Vite'],
-    featured: true,
-    confidential: true,
-    inHouse: true,
     links: {},
   },
   {
@@ -300,14 +280,33 @@ export const projects: readonly Project[] = [
     kind: 'Professional',
     category: 'Enterprise',
     summary: 'Data exploration interface for structured and unstructured knowledge-graph data.',
-    overview: 'JIVA is a knowledge-graph application at JK Tech for exploring structured and unstructured data. Users needed to search, page through, upload and download that data, with updates arriving in real time. I built the tables, search, pagination and file handling, integrated REST APIs and WebSocket updates, and developed responsive Next.js interfaces.',
+    overview: 'JIVA is a knowledge-graph application at JK Tech for exploring structured and unstructured data. Users needed a way to find and browse records and work with files from the interface.',
     period: { start: '2021-08', end: '2025-07' },
-    highlights: [
-      'Built tables, search, pagination and file upload/download for data exploration.',
-      'Integrated REST APIs and real-time WebSocket updates.',
-      'Developed responsive Next.js interfaces.',
+    contributions: [
+      { title: 'Search and pagination', text: 'I built the data tables, search and pagination. Users could narrow the results with a search and page through the matching records in the table.' },
+      { title: 'Files and live updates', text: 'I built file upload and download interactions, integrated REST APIs and WebSocket updates, and developed responsive Next.js interfaces.' },
     ],
     tech: ['React', 'Angular', 'Next.js', 'TypeScript', 'WebSockets'],
+    featured: true,
+    confidential: true,
+    links: {},
+  },
+  {
+    slug: 'mtmx',
+    title: 'MTMX',
+    subtitle: 'SWIFT MT/MX & CBPR+ messaging',
+    org: 'Finonyx',
+    kind: 'Professional',
+    category: 'Banking',
+    summary: 'Conversion and processing of cross-border payment messages between SWIFT MT and ISO 20022 MX / CBPR+ formats.',
+    overview: 'Cross-border payment messages move between SWIFT MT and ISO 20022 MX / CBPR+ formats. MTMX handles conversion and processing across regional configurations.',
+    period: { start: '2025-09', end: null },
+    contributions: [],
+    outcome: {
+      title: 'Release and support',
+      text: 'I spent 2.5 months onsite supporting UAT, fixes and go-live for the Phase 1 production release. I delivered Phase 2 development and release and continue to support the product in production.',
+    },
+    tech: ['Node.js', 'Oracle', 'IBM MQ', 'XML Schema'],
     featured: true,
     confidential: true,
     links: {},
@@ -320,12 +319,11 @@ export const projects: readonly Project[] = [
     kind: 'Professional',
     category: 'Enterprise',
     summary: 'End-to-end hiring workflows from job posting to interview.',
-    overview: 'A JK Tech application that runs hiring end to end, from job posting to interview. Each stage (postings, candidate screening, profiles and interviews) needed its own module and validated data entry. I built those Angular modules and their dynamic, validated forms, and integrated them with Node.js services and MySQL data operations.',
+    overview: 'JK Tech’s recruitment application covers hiring from job posting through interview. Each stage needed an interface for its own tasks and data entry.',
     period: { start: '2021-08', end: '2025-07' },
-    highlights: [
-      'Built Angular modules for job postings, candidate screening, profiles and interviews.',
-      'Created dynamic, validated forms.',
-      'Integrated Node.js services and MySQL data operations.',
+    contributions: [
+      { title: 'Hiring modules', text: 'I built Angular modules for job postings, candidate screening, candidate profiles and interviews.' },
+      { title: 'Dynamic forms and validation', text: 'I built dynamic forms for the hiring modules, added input validation and integrated the application with Node.js services and MySQL data operations.' },
     ],
     tech: ['Angular', 'TypeScript', 'RxJS', 'Node.js', 'MySQL'],
     featured: false,
@@ -338,17 +336,17 @@ export const projects: readonly Project[] = [
     subtitle: '3D, motion-rich personal site',
     kind: 'Personal',
     category: 'Personal',
-    summary: "The site you're on: React 19, React Three Fiber and Motion, tuned for performance and accessibility.",
-    overview: "My personal site, built with React, TypeScript, Three.js, Motion and Vite. The challenge was making it 3D and motion-rich without hurting load speed or accessibility, so the 3D hero is lazy-loaded and never blocks first paint, and the site supports light/dark themes and reduced motion. I designed and built it with AI-assisted tooling; the code is open on GitHub.",
+    summary: 'A personal site with a deferred 3D hero, two themes and dedicated project routes.',
+    overview: 'I designed and built this site with AI-assisted tooling to share my work and experience. The introduction and project links are independent of the decorative 3D hero.',
     period: { start: '2026-11', end: null },
     monogram: 'P',
-    highlights: [
-      'Deferred 3D hero with a static monogram fallback.',
-      'Multi-page routing, light/dark themes, reduced-motion support.',
-      'Route-level loading and on-demand rendering for the 3D scene.',
+    contributions: [
+      { title: 'Deferred scene and fallback', text: 'The hero starts with a static monogram. On wider screens, an in-view scene loads on interaction or after the page settles, then renders on demand. The monogram stays in place on phones and if WebGL cannot render.' },
+      { title: 'Themes and reduced motion', text: 'A script sets the stored or system theme before the app renders. With reduced motion enabled, the hero uses the static graphic and skips scrolling reveals and decorative animations.' },
+      { title: 'Routing and sharing', text: 'Routes load their page code when needed. The build generates route-specific HTML metadata for sharing, while React handles navigation between pages.' },
     ],
     tech: ['React', 'TypeScript', 'Three.js', 'Motion', 'Vite'],
-    featured: true,
+    featured: false,
     confidential: false,
     links: { code: 'https://github.com/malipatilabhi1/abhishek-patil-portfolio' },
   },
@@ -448,12 +446,11 @@ export const about = {
     alt: 'Portrait of Abhishek Patil in a navy blazer and white shirt',
   } as AboutPhoto | null,
   story: [
-    `I'm ${profile.fullName}, a full stack engineer based in Bengaluru. For ${experienceLabel()} I've built and supported enterprise web applications, most recently banking platforms that process cross-border payment messages.`,
-    'I started on the frontend at JK Tech, building React and Angular interfaces for a knowledge-graph platform and a recruitment app. At Finonyx I work across the whole stack: Node.js services, Oracle, IBM MQ and Linux deployments, often onsite with client teams through UAT and releases.',
-    'I care about interfaces that are fast, accessible and pleasant to use, and code the next developer can understand. I also mentor junior developers on React, TypeScript and Git.',
+    'I started in frontend development at JK Tech, where I built interfaces for exploring knowledge-graph data and managing hiring workflows.',
+    'At Finonyx I began working across the stack on banking products. During the first MTMX release, I worked onsite with the client through user acceptance testing, fixes and go-live.',
+    'I like making complex workflows easier to use and leaving code the next developer can follow. I mentor junior developers on reusable frontend components and Git workflows.',
   ],
   languagesLabel: 'Languages I speak',
-  servicesTitle: 'What I do',
   services: [
     { icon: 'frontend', title: 'Frontend', text: 'React, Angular and TypeScript interfaces with reusable components, forms and data-heavy views.' },
     { icon: 'backend', title: 'Backend & data', text: 'Node.js and Express services, REST APIs and Oracle/MySQL behind them.' },
@@ -497,7 +494,7 @@ export const contact = {
     email: 'Please enter a valid email address, like name@example.com.',
     message: 'Your message needs at least 20 characters.',
   },
-  mailtoNote: 'This opens a draft in your email app. Send the message from there.',
+  mailtoNote: 'This form prepares a draft in your email app. You’ll send the message from there.',
   status: {
     mailto: 'Opening a draft in your email app. Send the message from there.',
     sent: 'Message sent. Thank you!',
@@ -510,7 +507,7 @@ export const contact = {
   },
   fallbackLead: 'You can also email me directly at',
   emailTitle: 'Email me directly',
-  copy: { idle: 'Copy', done: 'Copied!', announce: 'Email address copied to clipboard.', selected: 'Email address selected. Press Ctrl+C to copy.' },
+  copy: { idle: 'Copy email', done: 'Copied!', announce: 'Email address copied to clipboard.', selected: 'Email address selected. Press Ctrl+C to copy.' },
   socialTitle: 'Elsewhere',
   timeTitle: 'Local time',
   /** IST working hours: [start, end) in 24h. */
@@ -527,7 +524,7 @@ export type HeadlineWord = { text: string; highlight?: boolean }
 
 export const home = {
   name: 'Abhishek',
-  greeting: "Hi, I'm Abhishek",
+  greeting: "Hi, I'm Abhishek Patil",
   role: `${profile.role} · ${profile.location}`,
   headline: [
     [{ text: 'Interfaces' }, { text: 'with' }, { text: 'purpose.', highlight: true }],
@@ -535,29 +532,19 @@ export const home = {
   ] satisfies HeadlineWord[][],
   // Years come from experienceLabel() so the copy never goes stale.
   description:
-    `I build fast, accessible web apps with React and TypeScript, plus the Node.js services and databases behind them. ${experienceLabel()} shipping enterprise and banking software, with a real love for motion and detail.`,
+    'I build React and TypeScript interfaces and the Node.js services behind them, with a focus on enterprise and banking software.',
 } as const
 
 /** Copy for the sections below the hero on Home. Titles render `title` then `highlight` in the accent gradient. */
 export const homeSections = {
   stats: {
     label: 'At a glance',
-    technologies: 'Tools & technologies',
   },
   about: {
     eyebrow: 'About me',
     title: 'Software that',
     highlight: 'holds up.',
-    text: [
-      `I'm ${profile.fullName}, a full stack engineer in Bengaluru with ${experienceLabel()} of building enterprise web apps, most recently banking platforms that move cross-border payment messages.`,
-      'I build React and TypeScript interfaces, the Node.js services behind them and the Oracle queries underneath, then stay with the release through UAT and production.',
-    ],
-    facts: {
-      location: 'Based in',
-      experience: 'Experience',
-      current: 'Currently at',
-      languages: 'Speaks',
-    },
+    text: 'I started in frontend development and now work across the stack on banking products, from building interfaces to supporting releases with client teams.',
     more: 'More about me',
   },
   services: {

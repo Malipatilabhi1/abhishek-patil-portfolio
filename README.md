@@ -34,4 +34,6 @@ Content lives in `src/content.ts`: profile, links, experience, projects, skills 
 
 ## Deployment
 
-On Vercel, use the Vite preset with `npm run build` and the `dist` output directory. The included `vercel.json` lets every route (e.g. `/work/kuber`) load directly.
+On Vercel, use the Vite preset with `npm run build` and the `dist` output directory. The build writes a static HTML entry with route-specific metadata for each public page. Vercel serves the entries at extensionless URLs such as `/work/kuber`. React renders the page content and updates the metadata during in-app navigation.
+
+The contact form opens a draft in the visitor’s email app by default. Direct submission requires setting `contact.formEndpoint` to a backend that accepts the form’s JSON payload and returns a successful HTTP status after accepting the message. For an external endpoint, allow the portfolio origin in the provider’s CORS configuration and add the provider origin to Vercel’s `connect-src` policy.

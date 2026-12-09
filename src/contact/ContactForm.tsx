@@ -47,11 +47,7 @@ export function ContactForm() {
     event.preventDefault()
     if (sending) return
 
-    // Honeypot filled: almost certainly a bot. Pretend it worked and send nothing.
-    if (values.website) {
-      showSuccess()
-      return
-    }
+    if (values.website) return
 
     const found = validateAll(values)
     setErrors(found)
@@ -117,8 +113,10 @@ export function ContactForm() {
           <button type="button" className="button button-secondary" onClick={reset}>{contact.success.again}</button>
         </div>
       ) : (
-        <form className="contact-form" noValidate onSubmit={submit} aria-labelledby="contact-form-title">
+        <form className="contact-form" noValidate onSubmit={submit} aria-labelledby="contact-form-title"
+          aria-describedby={endpoint ? undefined : 'contact-form-note'}>
           <h2 className="contact-card-title" id="contact-form-title">{contact.formTitle}</h2>
+          {!endpoint && <p className="form-note" id="contact-form-note">{contact.mailtoNote}</p>}
 
           <div className="form-row">
             <div className="field">
@@ -165,7 +163,7 @@ export function ContactForm() {
               id="contact-message" name="message" required rows={7} maxLength={contact.messageMax}
               className="input" value={values.message} onChange={update} onBlur={() => blur('message')}
               aria-invalid={errors.message ? true : undefined}
-              aria-describedby={describedBy('message', 'contact-message-hint')}
+              aria-describedby={describedBy('message', 'contact-message-hint', 'contact-message-count')}
               ref={(element) => { fields.current.message = element }}
             />
             <p className="field-hint" id="contact-message-hint">At least {contact.messageMin} characters, up to {contact.messageMax}.</p>
@@ -192,7 +190,6 @@ export function ContactForm() {
               {sending && <span className="spinner" aria-hidden="true" />}
               {sending ? contact.labels.sending : endpoint ? contact.labels.submit : contact.labels.submitMailto}
             </button>
-            {!endpoint && <p className="form-note">{contact.mailtoNote}</p>}
           </div>
         </form>
       )}

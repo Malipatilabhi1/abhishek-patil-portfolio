@@ -23,11 +23,6 @@ export function countFor(filter: CategoryFilter) {
   return projects.filter((project) => matchesFilter(project, filter)).length
 }
 
-/** Featured first, otherwise keeping content.ts order. */
-export function orderProjects(list: readonly Project[]): Project[] {
-  return [...list].sort((a, b) => Number(b.featured) - Number(a.featured))
-}
-
 /** "Finonyx" matches "Finonyx Software Solutions"; "JK Tech" matches exactly. */
 export function orgMatches(company: string, org: string | undefined) {
   return !!org && (company === org || company.startsWith(`${org} `))

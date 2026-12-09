@@ -5,7 +5,6 @@ import { Reveal } from '../components/Reveal'
 import { Section } from '../components/Section'
 import { BrandIcon } from '../icons'
 import { Portrait } from './Portrait'
-import { serviceIcons } from './serviceIcons'
 import { skillIcons } from './skillIcons'
 
 const chapter = chapters.find(({ path }) => path === '/about')
@@ -27,23 +26,6 @@ export function AboutPage() {
             </p>
           </div>
         </div>
-      </Section>
-
-      <Section title={about.servicesTitle} eyebrow="Focus">
-        <ul className="service-grid">
-          {about.services.map(({ icon, title, text }, index) => {
-            const Icon = serviceIcons[icon]
-            return (
-              <li key={title}>
-                <Reveal delay={index * 0.08} className="glass-card service-card">
-                  <span className="service-icon" aria-hidden="true"><Icon /></span>
-                  <h3 className="service-title">{title}</h3>
-                  <p className="service-text">{text}</p>
-                </Reveal>
-              </li>
-            )
-          })}
-        </ul>
       </Section>
 
       <Section title={about.toolboxTitle} eyebrow="Skills">

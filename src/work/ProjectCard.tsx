@@ -24,6 +24,7 @@ const pad = (value: number) => String(value).padStart(2, '0')
  */
 export function ProjectCard({ project, index, total, from, compact = false }: ProjectCardProps) {
   const state: WorkLocationState = { from }
+  const Heading = compact ? 'h3' : 'h2'
 
   return (
     <article className={compact ? 'project-card project-card-compact' : 'project-card'}>
@@ -36,11 +37,11 @@ export function ProjectCard({ project, index, total, from, compact = false }: Pr
           <span>{pad(index + 1)}</span> / {pad(total)}
         </p>
         <p className="eyebrow">{project.subtitle}</p>
-        <h2 className="project-card-title">
+        <Heading className="project-card-title">
           <Link className="project-link" to={`/work/${project.slug}`} state={state}>{project.title}</Link>
-        </h2>
+        </Heading>
         <p className="project-card-summary">{project.summary}</p>
-        <TechChips items={project.tech} limit={4} />
+        <TechChips items={project.tech} />
         <div className="project-card-foot">
           <p className="project-card-meta">
             {project.org ?? 'Personal project'}

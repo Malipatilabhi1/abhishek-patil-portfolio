@@ -89,29 +89,30 @@ export function HeroVisual({ frame, pointer, reduceMotion, pageVisible }: HeroVi
   const light = useTheme() === 'light'
   const webgl = typeof WebGL2RenderingContext !== 'undefined'
   const active = inView && pageVisible
-  const mountScene = useDeferredMount(active && webgl && !failed)
   const mobile = useMediaQuery(queries.mobile)
+  const showScene = webgl && !failed && !mobile && !reduceMotion
+  const mountScene = useDeferredMount(active && showScene)
 
   return (
-    <div className="hero-visual" ref={frame} data-motion={!reduceMotion && inView}>
+    <div className="hero-visual" ref={frame} data-scene={showScene} data-motion={!mobile && !reduceMotion && active}>
       <div className="visual-glow" aria-hidden="true" />
       <div className="visual-grid" aria-hidden="true" />
       <div className="visual-orbit visual-orbit-outer" aria-hidden="true" />
       <div className="visual-orbit visual-orbit-inner" aria-hidden="true" />
-      <div className="visual-stand-in" data-visible={!ready || failed} aria-hidden="true">
+      <div className="visual-stand-in" data-visible={!ready || !showScene || !mountScene} aria-hidden="true">
         <span>A</span>
       </div>
-      {webgl && !failed && mountScene && (
+      {mountScene && !failed && (
         <SceneBoundary onFailure={handleFailure}>
           <Suspense fallback={null}>
-            <HeroScene frame={frame} pointer={pointer} active={active}
+            <HeroScene frame={frame} pointer={pointer} active={active && showScene}
               light={light} onReady={handleReady} onFailure={handleFailure}
             />
           </Suspense>
         </SceneBoundary>
       )}
-      <FloatingCard className="card-code" depth={-12} pointerX={pointer.x} pointerY={pointer.y} delay={0.5} reduceMotion={reduceMotion} pageVisible={pageVisible}>
-        <ProfileCard reduceMotion={reduceMotion} active={active && !mobile} />
+      <FloatingCard className="card-code" depth={-12} pointerX={pointer.x} pointerY={pointer.y} reduceMotion={reduceMotion || mobile} pageVisible={pageVisible}>
+        <ProfileCard reduceMotion={reduceMotion || mobile} active={active && !mobile} />
       </FloatingCard>
     </div>
   )

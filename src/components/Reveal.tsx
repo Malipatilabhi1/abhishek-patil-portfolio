@@ -12,7 +12,7 @@ type RevealProps = {
 }
 
 /** Fades and slides its children up once, the first time they scroll into view. */
-export function Reveal({ children, delay = 0, offset = 16, className }: RevealProps) {
+export function Reveal({ children, delay = 0, offset = 8, className }: RevealProps) {
   const reduceMotion = useMediaQuery(queries.reducedMotion)
 
   if (reduceMotion) return <div className={className}>{children}</div>
@@ -20,10 +20,10 @@ export function Reveal({ children, delay = 0, offset = 16, className }: RevealPr
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: offset }}
+      initial={{ opacity: 0.92, y: offset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '0px 0px -8% 0px' }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.24, delay: Math.min(delay, 0.08), ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

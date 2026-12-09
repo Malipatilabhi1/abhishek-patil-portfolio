@@ -2,17 +2,17 @@ import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from 'r
 import { useInView } from 'motion/react'
 import { Link } from 'react-router'
 import {
-  about, education, experience, experienceLabel, formatPeriod, getLink, getSocialLinks, homeSections,
-  profile, projects, skills, spokenLanguages, yearsOfExperience,
+  about, education, experience, formatPeriod, getSocialLinks, homeSections,
+  profile, projects, yearsOfExperience,
 } from '../content'
 import { serviceIcons } from '../about/serviceIcons'
 import { Reveal } from '../components/Reveal'
 import { CountUp } from '../experience/CountUp'
-import { ArrowIcon, BriefcaseIcon, CalendarIcon, DownloadIcon, FrontendIcon, LayersIcon, PinIcon } from '../icons'
+import { ArrowIcon, BriefcaseIcon, CalendarIcon, LayersIcon, PinIcon } from '../icons'
 import { socialIcons } from '../socialIcons'
 import { queries, useMediaQuery } from '../useMediaQuery'
 import { ProjectCard } from '../work/ProjectCard'
-import { clientProjectCount, orderProjects } from '../work/workModel'
+import { clientProjectCount } from '../work/workModel'
 
 type HeadingProps = {
   id: string
@@ -72,13 +72,10 @@ function spotlight(event: PointerEvent<HTMLElement>) {
 
 function Stats() {
   const reduceMotion = useMediaQuery(queries.reducedMotion)
-  const technologies = new Set(skills.flatMap((group) => group.items)).size
   const items = [
     { icon: CalendarIcon, value: yearsOfExperience(), suffix: '+', label: 'Years of experience' },
     { icon: BriefcaseIcon, value: experience.length, suffix: '', label: 'Companies' },
     { icon: LayersIcon, value: clientProjectCount(), suffix: '', label: 'Client projects' },
-    // Rounded down to a multiple of five, so "25+" stays true as the list changes.
-    { icon: FrontendIcon, value: Math.floor(technologies / 5) * 5, suffix: '+', label: homeSections.stats.technologies },
   ]
 
   return (
@@ -101,14 +98,6 @@ function Stats() {
 function AboutIntro() {
   const copy = homeSections.about
   const photo = about.photo
-  const resume = getLink('resume')
-  const current = experience.find((role) => role.end === null)
-  const facts = [
-    { term: copy.facts.location, detail: profile.location },
-    { term: copy.facts.experience, detail: experienceLabel() },
-    ...(current ? [{ term: copy.facts.current, detail: current.company.replace(/ Software Solutions$/, '') }] : []),
-    { term: copy.facts.languages, detail: spokenLanguages.join(', ') },
-  ]
 
   return (
     <section className="home-section site-width" aria-labelledby="home-about-heading">
@@ -135,26 +124,12 @@ function AboutIntro() {
 
         <Reveal className="home-about-copy" delay={0.1}>
           <SectionHeading id="home-about-heading" eyebrow={copy.eyebrow} title={copy.title} highlight={copy.highlight} />
-          {copy.text.map((paragraph) => <p key={paragraph} className="home-about-text">{paragraph}</p>)}
-          <dl className="fact-grid">
-            {facts.map(({ term, detail }) => (
-              <div key={term} className="fact">
-                <dt>{term}</dt>
-                <dd>{detail}</dd>
-              </div>
-            ))}
-          </dl>
+          <p className="home-about-text">{copy.text}</p>
           <div className="page-actions">
             <Link className="button button-primary button-glow" to="/about">
               {copy.more}
               <ArrowIcon className="button-icon" />
             </Link>
-            {resume && (
-              <a className="button button-secondary" href={resume} download>
-                <DownloadIcon className="button-icon" />
-                {homeSections.resume}
-              </a>
-            )}
           </div>
         </Reveal>
       </div>
@@ -190,7 +165,7 @@ function Services() {
 
 function FeaturedWork() {
   const copy = homeSections.work
-  const featured = orderProjects(projects).filter((project) => project.featured).slice(0, 4)
+  const featured = projects.filter((project) => project.featured)
 
   return (
     <HomeSection
@@ -291,9 +266,9 @@ export function HomeSections() {
   return (
     <div className="home-sections">
       <Stats />
+      <FeaturedWork />
       <AboutIntro />
       <Services />
-      <FeaturedWork />
       <Journey />
       <ContactCta />
     </div>

@@ -7,10 +7,6 @@
   padding-block: 14px;
 }
 
-.mtmx-story {
-  margin-block-start: clamp(26px, 3.4vw, 44px);
-}
-
 .mtmx-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

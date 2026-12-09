@@ -1,11 +1,9 @@
 import { Link, useLocation } from 'react-router'
 import { formatPeriod, getProjectLinks, type Project } from '../content'
 import { PageHeader } from '../components/PageHeader'
-import { Reveal } from '../components/Reveal'
 import { Section } from '../components/Section'
 import { ArrowIcon } from '../icons'
 import { MtmxStory } from './MtmxStory'
-import { ProjectVisual } from './ProjectVisual'
 import { TechChips } from './TechChips'
 import { experienceFor, neighbours, readFrom, type WorkLocationState } from './workModel'
 
@@ -43,24 +41,47 @@ export function CaseStudy({ project }: { project: Project }) {
         ))}
       </dl>
 
-      {isMtmx ? <MtmxStory /> : <ProjectVisual project={project} size="large" />}
-
       <div className="case-body">
         {project.overview && (
-          <Section title="Overview">
+          <Section title="Context">
             <p className="case-text">{project.overview}</p>
           </Section>
         )}
 
-        <Section title="What I did">
-          <ul className="highlight-list">
-            {project.highlights.map((highlight, index) => (
-              <li key={highlight}>
-                <Reveal delay={index * 0.07}>{highlight}</Reveal>
-              </li>
-            ))}
-          </ul>
-        </Section>
+        {isMtmx && <MtmxStory />}
+
+        {project.contributions.length > 0 && (
+          <Section title="What I implemented">
+            <ul className="highlight-list case-contributions">
+              {project.contributions.map(({ title, text }) => (
+                <li key={title}>
+                  <h3>{title}</h3>
+                  <p className="case-text">{text}</p>
+                </li>
+              ))}
+            </ul>
+            {project.workflow && (
+              <figure className="glass-card case-workflow">
+                <figcaption>{project.workflow.title}</figcaption>
+                <ol>
+                  {project.workflow.steps.map((step) => <li key={step}>{step}</li>)}
+                </ol>
+              </figure>
+            )}
+          </Section>
+        )}
+
+        {project.outcome && (
+          <Section title={project.outcome.title}>
+            <p className="case-text">{project.outcome.text}</p>
+          </Section>
+        )}
+
+        {project.inProgress && (
+          <Section title="In progress">
+            <p className="case-text">{project.inProgress}</p>
+          </Section>
+        )}
 
         <Section title="Tech stack">
           <TechChips items={project.tech} />

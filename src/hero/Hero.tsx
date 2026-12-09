@@ -16,12 +16,12 @@ const ease = [0.22, 1, 0.36, 1] as const
 
 const headline: Variants = {
   hidden: {},
-  shown: { transition: { staggerChildren: 0.07, delayChildren: 0.15 } },
+  shown: { transition: { staggerChildren: 0.025 } },
 }
 
 const word: Variants = {
-  hidden: { opacity: 0, y: '0.45em', filter: 'blur(8px)' },
-  shown: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.6, ease } },
+  hidden: { opacity: 0.8, y: '0.15em' },
+  shown: { opacity: 1, y: 0, transition: { duration: 0.24, ease } },
 }
 
 export function Hero() {
@@ -30,8 +30,6 @@ export function Hero() {
   const reduceMotion = useMediaQuery(queries.reducedMotion)
   const pageVisible = usePageVisibility()
   const finePointer = useMediaQuery(queries.finePointer)
-  // Phones skip the 3D "A" (and never download three.js): the About photo follows right after the hero.
-  const mobile = useMediaQuery(queries.mobile)
   const pointerMotion = finePointer && !reduceMotion && pageVisible
   const pointer = useHeroPointer(section, visual, pointerMotion)
   const skipEntrance = reduceMotion || !pageVisible
@@ -54,11 +52,11 @@ export function Hero() {
   }, [pageVisible])
 
   // Entrance for supporting copy. The H1 is never hidden, so it paints instantly (good LCP).
-  function entrance(order: number, from = 0) {
+  function entrance(order: number, from = 0.8) {
     return {
       initial: skipEntrance ? false as const : { opacity: from, y: 12 },
       animate: { opacity: 1, y: 0 },
-      transition: { duration: 0.55, delay: 0.05 + order * 0.08, ease },
+      transition: { duration: 0.24, delay: order * 0.018, ease },
     }
   }
 
@@ -107,7 +105,13 @@ export function Hero() {
               )}
             </MagneticButton>
           </motion.div>
+        </div>
 
+        <div className="hero-visual-wrap" aria-hidden="true">
+          <HeroVisual frame={visual} pointer={pointer} reduceMotion={reduceMotion} pageVisible={pageVisible} />
+        </div>
+
+        <div className="hero-support">
           {socials.length > 0 && (
             <motion.ul className="social-icons hero-social" aria-label="Social links" {...entrance(5)}>
               {socials.map(({ key, label, href, external }) => {
@@ -130,14 +134,6 @@ export function Hero() {
             <TechMarquee />
           </motion.div>
         </div>
-
-        {!mobile && <motion.div className="hero-visual-wrap"
-          initial={skipEntrance ? false : { opacity: 0, scale: 0.96 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.9, ease }}
-        >
-          <HeroVisual frame={visual} pointer={pointer} reduceMotion={reduceMotion} pageVisible={pageVisible} />
-        </motion.div>}
       </div>
       <ScrollIndicator />
     </section>

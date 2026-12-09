@@ -8,7 +8,7 @@ import { socialHandle } from './contactModel'
 
 const socialNames: Record<SocialLink['key'], string> = { github: 'GitHub', linkedin: 'LinkedIn', email: 'Email' }
 
-function EmailCard({ email }: { email: string }) {
+export function EmailCard({ email }: { email: string }) {
   const [copied, setCopied] = useState(false)
   const [announcement, setAnnouncement] = useState('')
   const address = useRef<HTMLAnchorElement>(null)
@@ -42,14 +42,13 @@ function EmailCard({ email }: { email: string }) {
   }
 
   return (
-    <section className="glass-card contact-card" aria-labelledby="contact-email-title">
+    <section className="glass-card contact-card contact-email-card" aria-labelledby="contact-email-title">
       <h2 className="contact-card-title" id="contact-email-title">{contact.emailTitle}</h2>
       <div className="email-row">
         <a className="email-address" href={`mailto:${email}`} ref={address}>{email}</a>
         <button type="button" className="button button-secondary button-small copy-button" onClick={copy} data-copied={copied}>
           {copied ? <CheckIcon className="button-icon" /> : <CopyIcon className="button-icon" />}
           {copied ? contact.copy.done : contact.copy.idle}
-          <span className="sr-only"> email address</span>
         </button>
       </div>
       <p className="sr-only" role="status" aria-live="polite">{announcement}</p>
@@ -78,14 +77,11 @@ function TimeCard() {
 }
 
 export function ContactInfo() {
-  const email = getLink('email')
   const resume = getLink('resume')
   const socials = getSocialLinks()
 
   return (
     <aside className="contact-info" aria-label="Contact details">
-      {email && <EmailCard email={email} />}
-
       {socials.length > 0 && (
         <section className="glass-card contact-card" aria-labelledby="contact-social-title">
           <h2 className="contact-card-title" id="contact-social-title">{contact.socialTitle}</h2>

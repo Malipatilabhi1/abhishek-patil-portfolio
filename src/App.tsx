@@ -1,11 +1,12 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { BrowserRouter, Route, Routes, useLocation, useParams } from 'react-router'
 import { MotionConfig, motion, useReducedMotion } from 'motion/react'
-import { chapters, home, profile, projects, site } from './content'
+import { chapters, projects } from './content'
 import { ChapterPlaceholder } from './ChapterPlaceholder'
 import { Footer } from './components/Footer'
 import { Navbar } from './nav/Navbar'
 import { NotFound } from './NotFound'
+import { getPageMetadata } from './metadata'
 import { usePageVisibility } from './usePageVisibility'
 
 const Home = lazy(() => import('./Home').then((module) => ({ default: module.Home })))
@@ -18,20 +19,8 @@ const ContactPage = lazy(() => import('./contact/ContactPage').then((module) => 
 function Page({ title, children }: { title: string; children: ReactNode }) {
   const reduceMotion = useReducedMotion()
 
-  const { pathname } = useLocation()
-
-  useEffect(() => {
-    document.title = title === 'Home' ? `${home.name} | ${profile.role}` : `${title} | ${home.name}`
-  }, [title])
-
-  // index.html points every page at the home URL; give each page its own canonical address.
-  useEffect(() => {
-    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-    if (canonical) canonical.href = site.url + (pathname.replace(/\/+$/, '') || '/')
-  }, [pathname])
-
   return (
-    <Suspense fallback={<p className="page site-width" role="status">Loading…</p>}>
+    <Suspense fallback={<p className="page site-width route-loading" role="status">Loading…</p>}>
       <motion.div
         initial={title === 'Home' || reduceMotion ? false : { opacity: 0.75, y: 5 }}
         animate={{ opacity: 1, y: 0 }}
@@ -45,7 +34,7 @@ function Page({ title, children }: { title: string; children: ReactNode }) {
 
 function CaseStudyRoute() {
   const { slug } = useParams()
-  const project = projects.find((item) => item.slug === slug)
+  const project = projects.find((item) => item.slug === slug?.toLowerCase())
   if (!project) return <Page title="Page not found"><NotFound /></Page>
   return <Page title={project.title}><CaseStudy project={project} /></Page>
 }
@@ -58,6 +47,37 @@ function Portfolio() {
   const focusMain = useCallback(() => {
     main.current?.focus({ preventScroll: true })
   }, [])
+
+  useEffect(() => {
+    const { title, canonical, names, properties } = getPageMetadata(location.pathname)
+    document.title = title
+    for (const [key, values] of [['name', names], ['property', properties]] as const) {
+      for (const [attribute, content] of Object.entries(values)) {
+        let tag = document.head.querySelector<HTMLMetaElement>(`meta[${key}="${attribute}"]`)
+        if (content === null) {
+          tag?.remove()
+          continue
+        }
+        if (!tag) {
+          tag = document.createElement('meta')
+          tag.setAttribute(key, attribute)
+          document.head.append(tag)
+        }
+        tag.content = content
+      }
+    }
+    let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+    if (canonical) {
+      if (!link) {
+        link = document.createElement('link')
+        link.rel = 'canonical'
+        document.head.append(link)
+      }
+      link.href = canonical
+    } else {
+      link?.remove()
+    }
+  }, [location.pathname])
 
   useLayoutEffect(() => {
     const root = document.documentElement

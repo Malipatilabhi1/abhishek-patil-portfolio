@@ -110,17 +110,12 @@ const motifAlign: Record<Project['category'], string> = {
   Personal: 'xMidYMid slice',
 }
 
-type ProjectVisualProps = {
-  project: Project
-  size?: 'card' | 'large'
-}
-
 /**
  * Abstract, generated artwork for a project. Client work is confidential, so this
  * deliberately never imitates a screenshot: hue, angle and motif come from the slug
  * and category.
  */
-export function ProjectVisual({ project, size = 'card' }: ProjectVisualProps) {
+export function ProjectVisual({ project }: { project: Project }) {
   const seed = hash(project.slug)
   const style: CSSProperties & Record<`--${string}`, string> = {
     '--pv-h': String(160 + (seed % 46)),
@@ -128,7 +123,7 @@ export function ProjectVisual({ project, size = 'card' }: ProjectVisualProps) {
   }
 
   return (
-    <div className={`project-visual project-visual-${size}`} style={style} aria-hidden="true">
+    <div className="project-visual" style={style} aria-hidden="true">
       <div className="pv-grid" />
       <svg className="pv-motif" viewBox="0 0 320 180" preserveAspectRatio={project.motif ? 'xMinYMid meet' : motifAlign[project.category]}>
         {(project.motif === 'gateway' ? gateway : motifs[project.category])(seeded(seed))}
