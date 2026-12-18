@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { LayoutGroup, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { Link, NavLink } from 'react-router'
+import { Link, NavLink, useLocation } from 'react-router'
 import { home } from '../content'
 import { queries, useMediaQuery } from '../useMediaQuery'
 import { MobileMenu } from './MobileMenu'
@@ -12,6 +12,8 @@ const HIDE_AFTER = 140
 
 export function Navbar({ focusMain }: { focusMain: () => void }) {
   const { scrollY } = useScroll()
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
   const reduceMotion = useMediaQuery(queries.reducedMotion)
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
@@ -28,8 +30,8 @@ export function Navbar({ focusMain }: { focusMain: () => void }) {
   useMotionValueEvent(scrollY, 'change', (current) => {
     const previous = scrollY.getPrevious() ?? 0
     setScrolled(current > SCROLLED_AT)
-    // Hide on scroll down, reveal on scroll up; never hide while a header control has focus.
-    if (focusWithin.current || current < HIDE_AFTER) setHidden(false)
+    // On inner pages, reveal the header on scroll up or when a control has focus.
+    if (isHome || focusWithin.current || current < HIDE_AFTER) setHidden(false)
     else if (Math.abs(current - previous) > 4) setHidden(current > previous)
   })
 
@@ -37,7 +39,7 @@ export function Navbar({ focusMain }: { focusMain: () => void }) {
     <motion.header
       className="site-header"
       data-scrolled={scrolled}
-      animate={{ y: hidden ? '-110%' : '0%' }}
+      animate={{ y: !isHome && hidden ? '-110%' : '0%' }}
       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
       onFocus={() => {
         focusWithin.current = true

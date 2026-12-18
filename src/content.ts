@@ -233,7 +233,7 @@ export const projects: readonly Project[] = [
     org: 'Finonyx',
     kind: 'Professional',
     category: 'Banking',
-    summary: 'Banking API portal for monitoring transactions, tracing failed requests and controlling API traffic.',
+    summary: 'I built permission-based navigation and approval workflows for user and role administration in a banking API portal.',
     overview: "QuantumBus is Finonyx's in-house middleware for connecting applications such as digital banking to bank services. I build the portal frontend, including the administration tools that control who can access each workspace and approve changes.",
     period: { start: '2025-09', end: null },
     monogram: 'Q',
@@ -258,7 +258,7 @@ export const projects: readonly Project[] = [
     org: 'Finonyx',
     kind: 'Professional',
     category: 'Banking',
-    summary: 'Messaging platform for bank operations teams, from approvals to reconciliation.',
+    summary: 'I built a report that helps bank operations teams compare reported message totals with actual processing counts.',
     overview: 'Bank operations teams use Kuber to manage messages and approvals. During reconciliation, they need to check whether reported message totals match the messages the system actually processed.',
     period: { start: '2025-12', end: null },
     contributions: [
@@ -279,7 +279,7 @@ export const projects: readonly Project[] = [
     org: 'JK Tech',
     kind: 'Professional',
     category: 'Enterprise',
-    summary: 'Data exploration interface for structured and unstructured knowledge-graph data.',
+    summary: 'I built searchable data tables and file tools for exploring a knowledge graph, with live updates over WebSockets.',
     overview: 'JIVA is a knowledge-graph application at JK Tech for exploring structured and unstructured data. Users needed a way to find and browse records and work with files from the interface.',
     period: { start: '2021-08', end: '2025-07' },
     contributions: [
@@ -298,7 +298,7 @@ export const projects: readonly Project[] = [
     org: 'Finonyx',
     kind: 'Professional',
     category: 'Banking',
-    summary: 'Conversion and processing of cross-border payment messages between SWIFT MT and ISO 20022 MX / CBPR+ formats.',
+    summary: 'I worked on SWIFT message mapping and validation, and linked cross-border payment returns to their original references.',
     overview: 'Cross-border payment messages move between SWIFT MT and ISO 20022 MX / CBPR+ formats. MTMX handles conversion and processing across regional configurations.',
     period: { start: '2025-09', end: null },
     contributions: [],
@@ -318,7 +318,7 @@ export const projects: readonly Project[] = [
     org: 'JK Tech',
     kind: 'Professional',
     category: 'Enterprise',
-    summary: 'End-to-end hiring workflows from job posting to interview.',
+    summary: 'I built Angular modules and validated forms for job postings, candidate screening, profiles and interviews.',
     overview: 'JK Tech’s recruitment application covers hiring from job posting through interview. Each stage needed an interface for its own tasks and data entry.',
     period: { start: '2021-08', end: '2025-07' },
     contributions: [
@@ -527,12 +527,11 @@ export const home = {
   greeting: "Hi, I'm Abhishek Patil",
   role: `${profile.role} · ${profile.location}`,
   headline: [
-    [{ text: 'Interfaces' }, { text: 'with' }, { text: 'purpose.', highlight: true }],
-    [{ text: 'Experiences' }, { text: 'with' }, { text: 'personality.', highlight: true }],
+    [{ text: 'Banking' }, { text: 'software', highlight: true }],
+    [{ text: 'from' }, { text: 'UI' }, { text: 'to' }, { text: 'production.', highlight: true }],
   ] satisfies HeadlineWord[][],
-  // Years come from experienceLabel() so the copy never goes stale.
   description:
-    'I build React and TypeScript interfaces and the Node.js services behind them, with a focus on enterprise and banking software.',
+    'At Finonyx, I build React and TypeScript interfaces and Node.js services for banking teams working on API administration, payments and reconciliation.',
 } as const
 
 /** Copy for the sections below the hero on Home. Titles render `title` then `highlight` in the accent gradient. */
