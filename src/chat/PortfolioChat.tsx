@@ -64,7 +64,7 @@ export function PortfolioChat() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ question: trimmed, projectSlug: previousProject }),
-          signal: AbortSignal.timeout(6_000),
+          signal: AbortSignal.timeout(17_000),
         })
         if (response.ok && response.status !== 204) {
           const generated = await response.json() as PortfolioAnswer

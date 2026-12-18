@@ -43,7 +43,7 @@ export async function POST(request: Request) {
     const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/ai/run/${model}`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(5_000),
+      signal: AbortSignal.timeout(15_000),
       body: JSON.stringify({
         messages: [
           { role: 'system', content: `${instructions}\n\nPublic sources:\n${context}` },
@@ -61,7 +61,10 @@ export async function POST(request: Request) {
         },
       }),
     })
-    if (!response.ok) return fallback()
+    if (!response.ok) {
+      console.warn('Portfolio AI request rejected by Cloudflare', { status: response.status })
+      return fallback()
+    }
 
     const payload: unknown = await response.json()
     if (!isRecord(payload) || payload.success !== true || !isRecord(payload.result)) return fallback()
@@ -78,8 +81,8 @@ export async function POST(request: Request) {
       link: { label: source.label, to: source.to, download: 'download' in source && source.download },
       projectSlug: projects.find(({ slug }) => slug === source.id)?.slug,
     }, { headers })
-  } catch {
-    // Quota exhaustion, timeout and malformed model responses use the local answer.
+  } catch (error) {
+    console.warn('Portfolio AI request failed', { type: error instanceof Error ? error.name : 'Unknown' })
     return fallback()
   }
 }
