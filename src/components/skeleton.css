@@ -132,26 +132,12 @@
   block-size: 155px;
 }
 
-.startup-header {
-  min-block-size: var(--header-height);
-}
-
-.startup-header .header-inner {
-  grid-template-columns: 1fr auto 1fr;
-}
-
-.startup-header .header-actions {
-  justify-self: end;
-}
-
-.startup-header .menu-toggle {
-  display: none;
+.startup-nav {
+  inline-size: 360px;
 }
 
 @media (max-width: 899px) {
-  .startup-header .header-inner { grid-template-columns: 1fr auto; }
   .startup-nav { display: none; }
-  .startup-header .menu-toggle { display: block; }
 }
 
 @media (max-width: 767px) {

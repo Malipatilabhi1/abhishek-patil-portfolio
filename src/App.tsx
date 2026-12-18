@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import { BrowserRouter, Route, Routes, useLocation, useParams } from 'react-router'
 import { MotionConfig, motion } from 'motion/react'
 import { chapters, projects } from './content'
+import { PortfolioChat } from './chat/PortfolioChat'
 import { ChapterPlaceholder } from './ChapterPlaceholder'
 import { Footer } from './components/Footer'
 import { RouteSkeleton } from './components/RouteSkeleton'
@@ -129,6 +130,7 @@ function Portfolio() {
         </Routes>
       </main>
       <Footer />
+      <PortfolioChat />
     </>
   )
 }

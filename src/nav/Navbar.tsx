@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react'
 import { LayoutGroup, motion, useMotionValueEvent, useScroll } from 'motion/react'
-import { Link, NavLink, useLocation } from 'react-router'
-import { home } from '../content'
+import { NavLink, useLocation } from 'react-router'
 import { queries, useMediaQuery } from '../useMediaQuery'
 import { MobileMenu } from './MobileMenu'
 import { navigation } from './navigation'
@@ -18,12 +17,11 @@ export function Navbar({ focusMain }: { focusMain: () => void }) {
   const [scrolled, setScrolled] = useState(false)
   const [hidden, setHidden] = useState(false)
   const focusWithin = useRef(false)
-  const brand = useRef<HTMLAnchorElement>(null)
   const desktopNav = useRef<HTMLElement>(null)
 
   function focusDesktopNavigation() {
     const activeLink = desktopNav.current?.querySelector<HTMLAnchorElement>('a[aria-current="page"]')
-    const target = activeLink ?? brand.current
+    const target = activeLink ?? desktopNav.current?.querySelector('a')
     target?.focus({ preventScroll: true })
   }
 
@@ -50,33 +48,28 @@ export function Navbar({ focusMain }: { focusMain: () => void }) {
       }}
     >
       <div className="header-inner site-width">
-        <Link className="brand" to="/" ref={brand}>
-          <span className="brand-mark" aria-hidden="true">A</span>
-          <span>{home.name}<span className="sr-only">, Home</span></span>
-        </Link>
-        <LayoutGroup>
-          <nav className="desktop-nav" aria-label="Primary" ref={desktopNav}>
-            {navigation.map(({ path, title }) => (
-              <NavLink key={path} to={path} end={path === '/'}>
-                {({ isActive }) => (
-                  <>
-                    {isActive && (
-                      <motion.span
-                        className="nav-indicator"
-                        layoutId="active-navigation"
-                        transition={{ duration: reduceMotion ? 0 : 0.21, ease: [0.22, 1, 0.36, 1] }}
-                        aria-hidden="true"
-                      />
-                    )}
-                    <span className="nav-label">{title}</span>
-                  </>
-                )}
-              </NavLink>
-            ))}
-          </nav>
-        </LayoutGroup>
-        <div className="header-actions">
-          <Link className="button button-small button-secondary header-cta" to="/contact">Let's talk</Link>
+        <div className="header-controls">
+          <LayoutGroup>
+            <nav className="desktop-nav" aria-label="Primary" ref={desktopNav}>
+              {navigation.map(({ path, title }) => (
+                <NavLink key={path} to={path} end={path === '/'}>
+                  {({ isActive }) => (
+                    <>
+                      {isActive && (
+                        <motion.span
+                          className="nav-indicator"
+                          layoutId="active-navigation"
+                          transition={{ duration: reduceMotion ? 0 : 0.21, ease: [0.22, 1, 0.36, 1] }}
+                          aria-hidden="true"
+                        />
+                      )}
+                      <span className="nav-label">{title}</span>
+                    </>
+                  )}
+                </NavLink>
+              ))}
+            </nav>
+          </LayoutGroup>
           <ThemeToggle />
           <MobileMenu focusMain={focusMain} focusDesktopNavigation={focusDesktopNavigation} />
         </div>

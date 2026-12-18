@@ -1,5 +1,4 @@
 import type { CSSProperties, ReactNode } from 'react'
-import { home } from '../content.ts'
 
 const pageKinds = {
   '/': 'home',
@@ -199,14 +198,11 @@ export function RouteSkeleton({ pathname, announcement }: { pathname: string; an
 export function StartupSkeleton({ pathname }: { pathname: string }) {
   return (
     <div className="startup-placeholder" aria-hidden="true">
-      <div className="startup-header">
-        <div className="header-inner site-width">
-          <div className="brand"><span className="brand-mark">A</span><span>{home.name}</span></div>
-          <div className="startup-nav"><Shape width="300px" className="skeleton-pills" /></div>
-          <div className="header-actions">
-            <Shape className="skeleton-icon" />
-            <Shape className="skeleton-icon menu-toggle" />
-          </div>
+      <div className="header-inner site-width">
+        <div className="header-controls">
+          <Shape className="startup-nav skeleton-pills" />
+          <Shape className="skeleton-icon" />
+          <Shape className="skeleton-icon menu-toggle" />
         </div>
       </div>
       <RouteSkeleton pathname={pathname} />

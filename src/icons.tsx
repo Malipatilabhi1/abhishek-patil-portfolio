@@ -46,6 +46,15 @@ export function CloseIcon(props: IconProps) {
   return <Stroke {...props}><path d="m6 6 12 12M18 6 6 18" /></Stroke>
 }
 
+export function ChatIcon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M20 11.5a7.8 7.8 0 0 1-8 7.5 8.7 8.7 0 0 1-2.9-.5L5 20l1.1-3.5A7.2 7.2 0 0 1 4 11.5 7.8 7.8 0 0 1 12 4a7.8 7.8 0 0 1 8 7.5Z" />
+      <path d="M9 11.5h.01m2.99 0h.01m2.99 0h.01" strokeWidth="2.4" />
+    </Stroke>
+  )
+}
+
 /** Renders a Simple Icons brand glyph in the current text color. */
 export function BrandIcon({ icon, ...props }: IconProps & { icon: SimpleIcon }) {
   return (

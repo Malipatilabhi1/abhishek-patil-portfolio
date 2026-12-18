@@ -71,6 +71,8 @@ export const profile = {
   /** IANA zone, usable with Intl.DateTimeFormat for a live local-time display. */
   timeZone: 'Asia/Kolkata',
   careerStart: '2021-08' satisfies YearMonth,
+  /** Publish only a notice period confirmed for public display. */
+  noticePeriod: 'two months',
   /** `short` labels keep the profile.ts card narrow (no line over ~32 characters). */
   stack: [
     { name: 'React', short: 'React' },
@@ -344,6 +346,7 @@ export const projects: readonly Project[] = [
       { title: 'Deferred scene and fallback', text: 'The hero starts with a static monogram. On wider screens, an in-view scene loads on interaction or after the page settles, then renders on demand. The monogram stays in place on phones and if WebGL cannot render.' },
       { title: 'Themes and reduced motion', text: 'A script sets the stored or system theme before the app renders. With reduced motion enabled, the hero uses the static graphic and skips scrolling reveals and decorative animations.' },
       { title: 'Routing and sharing', text: 'Routes load their page code when needed. The build generates route-specific HTML metadata for sharing, while React handles navigation between pages.' },
+      { title: 'Portfolio assistant', text: 'The chat answers common questions from the site’s public content and links readers to relevant case studies, experience details and the CV. Questions are handled in the browser.' },
     ],
     tech: ['React', 'TypeScript', 'Three.js', 'Motion', 'Vite'],
     featured: false,

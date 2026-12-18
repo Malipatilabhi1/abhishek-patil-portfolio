@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { NavLink, useLocation } from 'react-router'
-import { home } from '../content'
 import { CloseIcon, MenuIcon } from '../icons'
 import { queries, useMediaQuery } from '../useMediaQuery'
 import { navigation } from './navigation'
@@ -10,6 +9,7 @@ import { ThemeToggle } from './ThemeToggle'
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 const DESKTOP = '(min-width: 900px)'
+const sheetOrigin = 'at calc(50% + 26px) calc(var(--header-height) / 2)'
 type Phase = 'closed' | 'open' | 'closing'
 
 export function MobileMenu({ focusMain, focusDesktopNavigation }: {
@@ -124,17 +124,13 @@ export function MobileMenu({ focusMain, focusDesktopNavigation }: {
               aria-modal="true"
               aria-label="Site navigation"
               onKeyDown={trapFocus}
-              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, clipPath: 'circle(0% at calc(100% - 44px) 40px)' }}
-              animate={{ opacity: 1, clipPath: 'circle(150% at calc(100% - 44px) 40px)' }}
-              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, clipPath: 'circle(0% at calc(100% - 44px) 40px)' }}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, clipPath: `circle(0% ${sheetOrigin})` }}
+              animate={{ opacity: 1, clipPath: `circle(150% ${sheetOrigin})` }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, clipPath: `circle(0% ${sheetOrigin})` }}
               transition={{ duration: reduceMotion ? 0.01 : 0.45, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="mobile-sheet-bar site-width">
-                <span className="brand" aria-hidden="true">
-                  <span className="brand-mark">A</span>
-                  <span>{home.name}</span>
-                </span>
-                <div className="header-actions">
+                <div className="header-controls">
                   <ThemeToggle />
                   <button ref={closeButton} type="button" className="icon-button" aria-label="Close navigation" onClick={close}>
                     <CloseIcon />
