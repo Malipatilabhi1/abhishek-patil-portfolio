@@ -222,6 +222,14 @@
   line-height: 1.5;
 }
 
+.chat-answer-label {
+  display: block;
+  margin-block-end: 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
 .chat-question {
   justify-self: end;
   border-end-end-radius: 4px;

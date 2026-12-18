@@ -6,12 +6,12 @@ import './portfolio-chat.css'
 
 const suggestions = [
   { label: 'Years of experience', question: 'How many years of experience does Abhishek have?', icon: BriefcaseIcon },
-  { label: 'Explore QuantumBus', question: 'What did Abhishek build on QuantumBus?', icon: LayersIcon },
+  { label: 'Recommend a project', question: 'Which project best demonstrates Abhishek’s frontend skills, and why?', icon: LayersIcon },
   { label: 'Explore skills', question: 'What is Abhishek’s skill set?', icon: FrontendIcon },
   { label: 'Notice period', question: 'What is Abhishek’s notice period?', icon: ClockIcon },
 ]
 
-type Exchange = { question: string; answer: PortfolioAnswer }
+type Exchange = { question: string; answer?: PortfolioAnswer; ai?: boolean }
 
 export function PortfolioChat() {
   const launcher = useRef<HTMLButtonElement>(null)
@@ -20,6 +20,8 @@ export function PortfolioChat() {
   const transcript = useRef<HTMLDivElement>(null)
   const [question, setQuestion] = useState('')
   const [exchanges, setExchanges] = useState<Exchange[]>([])
+  const [pending, setPending] = useState(false)
+  const requestPending = useRef(false)
   const lastProject = useRef<string | undefined>(undefined)
 
   useLayoutEffect(() => {
@@ -46,17 +48,49 @@ export function PortfolioChat() {
     }
   }, [])
 
-  function ask(text: string) {
+  async function ask(text: string) {
     const trimmed = text.trim()
-    if (!trimmed) return
-    const answer = answerQuestion(trimmed, lastProject.current)
+    if (!trimmed || requestPending.current) return
+    const previousProject = lastProject.current
+    let answer = answerQuestion(trimmed, previousProject)
+    let ai = false
+
+    if (answer.tryAi) {
+      requestPending.current = true
+      setPending(true)
+      setExchanges((previous) => [...previous, { question: trimmed }])
+      try {
+        const response = await fetch('/api/portfolio-chat', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question: trimmed, projectSlug: previousProject }),
+          signal: AbortSignal.timeout(6_000),
+        })
+        if (response.ok && response.status !== 204) {
+          const generated = await response.json() as PortfolioAnswer
+          if (typeof generated.text === 'string' && generated.text.trim()) {
+            answer = generated
+            ai = true
+          }
+        }
+      } catch {
+        // A static preview, a quota limit or a connection issue still has a local answer.
+      } finally {
+        requestPending.current = false
+        setPending(false)
+      }
+      setExchanges((previous) => [...previous.slice(0, -1), { question: trimmed, answer, ai }])
+    } else {
+      setExchanges((previous) => [...previous, { question: trimmed, answer }])
+    }
+
     if (answer.projectSlug) lastProject.current = answer.projectSlug
-    setExchanges((previous) => [...previous, { question: trimmed, answer }])
   }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    ask(question)
+    if (requestPending.current) return
+    void ask(question)
     setQuestion('')
   }
 
@@ -115,12 +149,12 @@ export function PortfolioChat() {
             {exchanges.length === 0 && (
               <div className="chat-welcome">
                 <h3>What would you like to know?</h3>
-                <p>Ask about Abhishek’s work, experience or availability. Answers come from this portfolio.</p>
+                <p>Ask about Abhishek’s work, experience or availability. Open-ended questions may use AI with public portfolio and CV information.</p>
                 <div className="chat-suggestions">
                   {suggestions.map(({ label, question: prompt, icon: Icon }) => (
                     <button key={label} type="button" onClick={() => {
                       transcript.current?.querySelector<HTMLElement>('[role="log"]')?.focus({ preventScroll: true })
-                      ask(prompt)
+                      void ask(prompt)
                     }}>
                       <Icon />{label}
                     </button>
@@ -129,12 +163,13 @@ export function PortfolioChat() {
               </div>
             )}
             <div className="chat-log" role="log" aria-label="Conversation" tabIndex={-1}>
-              {exchanges.map(({ question: prompt, answer }, index) => (
+              {exchanges.map(({ question: prompt, answer, ai }, index) => (
                 <div className="chat-exchange" key={index}>
                   <p className="chat-question"><span className="sr-only">You: </span>{prompt}</p>
                   <div className="chat-answer">
-                    <p><span className="sr-only">Portfolio assistant: </span>{answer.text}</p>
-                    {answer.link && (answer.link.download
+                    {ai && <span className="chat-answer-label">AI-assisted answer</span>}
+                    <p><span className="sr-only">Portfolio assistant: </span>{answer?.text ?? 'Looking through the portfolio…'}</p>
+                    {answer?.link && (answer.link.download
                       ? <a className="chat-answer-link" href={answer.link.to} download>{answer.link.label}<ArrowIcon /></a>
                       : <Link className="chat-answer-link" to={answer.link.to} onClick={() => dialog.current?.close()}>{answer.link.label}<ArrowIcon /></Link>
                     )}
@@ -148,7 +183,7 @@ export function PortfolioChat() {
             <label htmlFor="portfolio-chat-question" className="sr-only">Your question</label>
             <input id="portfolio-chat-question" value={question} onChange={(event) => setQuestion(event.target.value)}
               placeholder="Type a question…" maxLength={240} autoComplete="off" />
-            <button type="submit" aria-label="Send question" disabled={!question.trim()}><ArrowIcon /></button>
+            <button type="submit" aria-label="Send question" disabled={pending || !question.trim()}><ArrowIcon /></button>
           </form>
         </div>
       </dialog>

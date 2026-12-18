@@ -346,7 +346,7 @@ export const projects: readonly Project[] = [
       { title: 'Deferred scene and fallback', text: 'The hero starts with a static monogram. On wider screens, an in-view scene loads on interaction or after the page settles, then renders on demand. The monogram stays in place on phones and if WebGL cannot render.' },
       { title: 'Themes and reduced motion', text: 'A script sets the stored or system theme before the app renders. With reduced motion enabled, the hero uses the static graphic and skips scrolling reveals and decorative animations.' },
       { title: 'Routing and sharing', text: 'Routes load their page code when needed. The build generates route-specific HTML metadata for sharing, while React handles navigation between pages.' },
-      { title: 'Portfolio assistant', text: 'The chat answers common questions from the site’s public content and links readers to relevant case studies, experience details and the CV. Questions are handled in the browser.' },
+      { title: 'Portfolio assistant', text: 'The browser handles common questions and links readers to case studies, experience details and the CV. When enabled, a serverless function answers open-ended questions with AI using public portfolio and CV facts.' },
     ],
     tech: ['React', 'TypeScript', 'Three.js', 'Motion', 'Vite'],
     featured: false,
